@@ -90,10 +90,10 @@ def table(section, rows):
                 venue = venue.replace(f" {track} ", " ") + f" ({track})"
         links = []
         if row["alternate"]:
-            if row["venue"] == "ICLR":
+            if urlsplit(row["alternate"]).hostname == "iclr.cc":
                 venue = f"[{venue}]({row['alternate']})"
             else:
-                links.append(f"[Open copy]({row['alternate']})")
+                links.append(f"[Author version]({row['alternate']})")
         if row["resource"]:
             links.append(f"[{row['resource']}]({row['resource_url']})")
         lines.append(f"| {paper} | {venue} | {cell(row['note'])} | {' · '.join(links)} |")
