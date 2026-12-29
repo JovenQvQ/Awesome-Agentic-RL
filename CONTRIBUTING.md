@@ -10,6 +10,8 @@ A research paper should let a reader answer three questions.
 2. **What happens next?** Identify the observation or state change that can influence a later decision. Logged interactions count for offline RL.
 3. **What does reinforcement learning change?** Identify the policy, value estimate, or learned decision rule, and explain the reward or preference signal. A training environment or empirical study also qualifies when it directly evaluates agentic RL.
 
+Distinguish training from evaluation. A policy trained on single decisions can qualify when the paper tests it in a feedback loop. In that case, say where the loop occurs. A model that only predicts a plan or scores a static tool call needs evidence of interactive use to qualify.
+
 Use the archival record of a leading conference. Look in the [ACL Anthology](https://aclanthology.org/), [PMLR](https://proceedings.mlr.press/), [ICLR](https://proceedings.iclr.cc/), [NeurIPS](https://proceedings.neurips.cc/), or [COLM](https://proceedings.colm.cc/) proceedings, or use the publisher's DOI. For ICLR years before the proceedings archive, link the published OpenReview record and include the conference page.
 
 Exclude workshops, preprint-only papers, submissions, and acceptance announcements. Check for earlier entries under a different title. Use the conference year and the published paper’s author order. When an index disagrees with the proceedings, check the PDF byline and any official corrections. Use the journal issue year for surveys, or the online publication year if there is no issue yet.
@@ -20,8 +22,21 @@ Surveys have their own section. They may appear in a journal, a conference surve
 
 1. Add one row to [papers.csv](papers.csv) in the most specific section. Reuse the section name of a nearby entry. Place each paper once, in reading order.
 2. Copy the full author list in publication order, separating names with ` and `. For a multiword family name, use BibTeX’s `Family Name, Given Name` form and quote the whole CSV field. Use a unique citation key such as `zhou2024archer`. Keep existing keys stable.
-3. Link the official record. Include a DOI when available. An optional second link can point to an open copy or the official conference page. Only link resources released by the authors. Leave unverified fields empty.
-4. Write one original sentence about what the agent learns or what the study tests. Name a task, signal, or comparison that distinguishes it from nearby work.
-5. Run `python3 scripts/build.py` and then `python3 scripts/build.py --check`. Both use the Python standard library. Check the external links and include the updated catalogue, README, and BibTeX file in the pull request. Edits made directly inside generated tables will be overwritten.
+3. Link the official record and include a DOI when available. An optional second link can point to an author version or the official conference page. Check for changes in title and byline. Only link resources released or endorsed by the authors. When a repository contains just a demo, inference scripts, or evaluation code, label it accordingly. Leave unverified fields empty.
+4. Write a short original note about what the agent learns or what the study tests. Name a task, signal, or comparison that distinguishes it from nearby work. Include the method name when it differs from the paper title.
+5. Regenerate the files, run the checks below, and verify the external links. Include [papers.csv](papers.csv), [README.md](README.md), [VENUES.md](VENUES.md), and [papers.bib](papers.bib) in the pull request when they change.
 
-The build checks the catalogue structure and regenerates the tables and citations. Publication status, relevance, and resource ownership need human review.
+## Building and checking the list
+
+Run the following from the repository root using Python 3 and its standard library.
+
+```sh
+python3 scripts/build.py
+python3 scripts/build.py --check
+python3 -B -m unittest discover -s tests
+```
+
+The build replaces the count and marked tables in the README and regenerates the entire venue index and bibliography. The `--check` command only reads files. The tests verify the citation links down to their line ranges. Publication status, relevance, bylines, and release contents still need human review.
+
+- **New topics** need a link under *Browse by topic* and a matching third-level heading in the README. Copy a nearby pair of `<!-- papers: Topic name -->` and `<!-- /papers -->` markers. Keep headings and CSV sections in the same order. Survey sections start with `Surveys `.
+- **New venues** need a check of the publisher’s citation format. Register the venue in the appropriate set near the top of [scripts/build.py](scripts/build.py). The conference and survey categories are independent of BibTeX entry type. For example, AAAI registers its conference papers as articles with both a volume and an issue.

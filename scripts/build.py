@@ -1,4 +1,4 @@
-"""Render the reading list and bibliography from papers.csv. No network access."""
+"""Render the reading list, venue index and bibliography from papers.csv offline."""
 import argparse
 import csv
 import re
@@ -12,12 +12,33 @@ TABLE = re.compile(r"<!-- papers: ([^\n]+?) -->\n.*?<!-- /papers -->", re.DOTALL
 COUNT = re.compile(r"<!-- count -->.*?<!-- /count -->")
 FIELDS = ("key", "section", "title", "authors", "venue", "year", "paper", "alternate",
           "resource", "resource_url", "note", "publication", "doi", "volume", "number", "pages")
+CONFERENCES = {
+    "AAAI", "ACL", "COLM", "CVPR", "EACL", "EMNLP", "ICCV", "ICLR", "ICML",
+    "KDD", "KDD Applied Data Science", "NAACL", "NeurIPS",
+    "NeurIPS Datasets and Benchmarks", "SIGIR", "WWW",
+}
 JOURNALS = {"ACM Computing Surveys", "AI Open", "IEEE TNNLS", "TMLR"}
+SURVEY_VENUES = CONFERENCES | JOURNALS | {
+    "AACL-IJCNLP", "ACL Findings", "EMNLP Findings", "IJCAI Survey Track",
+}
 TRACKS = ("Findings", "Survey Track", "Datasets and Benchmarks", "Applied Data Science")
 
 
 def survey(row):
     return row["section"].startswith("Surveys ")
+
+
+def venue_track(row):
+    venue = row["venue"]
+    for track in TRACKS:
+        if venue.endswith(" " + track):
+            return venue[:-(len(track) + 1)], track
+    return venue, ""
+
+
+def venue_label(row):
+    venue, track = venue_track(row)
+    return f"{venue} {row['year']}" + (f" ({track})" if track else "")
 
 
 def validate(rows):
@@ -32,10 +53,22 @@ def validate(rows):
 
         require(tuple(row) == FIELDS and None not in row.values(), "check the CSV header and column count")
         require(all(value == value.strip() for value in row.values()), "leading or trailing whitespace")
+        require(not any(re.search(r"[\r\n\t{}\\]", s) for s in row.values()),
+                "use plain text without line breaks, tabs, braces or backslashes")
         for field in ("key", "title", "section", "authors", "year", "venue", "paper", "note", "publication"):
             require(row[field].strip(), f"missing {field}")
         require(re.fullmatch(r"[a-z0-9]+", row["key"]), "use a lowercase alphanumeric key")
         require(re.fullmatch(r"20\d\d", row["year"]), "expected a four-digit year")
+        require(row["venue"] in SURVEY_VENUES, "unknown venue, check the spelling and venue sets")
+        require(survey(row) or row["venue"] in CONFERENCES, "research entries need a conference venue")
+        names = row["authors"].split(" and ")
+        require(all(name and name == name.strip() and name.count(",") <= 1
+                    and all(part.strip() for part in name.split(",")) for name in names)
+                and not re.search(r"(^and | and$| and and |;)", row["authors"]),
+                "check the author names and separate them with ' and '")
+        if row["pages"]:
+            pages = re.fullmatch(r"(\d+)(?:[-–](\d+))?", row["pages"])
+            require(pages and (not pages[2] or int(pages[1]) <= int(pages[2])), "invalid page range")
         if row["section"] != last_section:
             last_section = row["section"]
             require(last_section not in seen["section"], "keep a section's entries together")
@@ -51,19 +84,20 @@ def validate(rows):
                         and not re.search(r"[\s()|<>]", url),
                         f"invalid {field} URL")
         paper = urlsplit(row["paper"])
-        require(paper.hostname.split(".")[-2:] != ["arxiv", "org"], "use the publication as the primary link")
+        require(paper.hostname != "arxiv.org" and not paper.hostname.endswith(".arxiv.org"),
+                "use the publication as the primary link")
         if paper.hostname == "doi.org":
             require(paper.path[1:].casefold() == row["doi"].casefold(), "DOI and publication URL differ")
-        if not survey(row):
-            require(row["venue"] not in JOURNALS and not row["venue"].endswith((" Findings", " Survey Track")),
-                    "research entries need a conference venue")
         for field in ("key", "title", "paper", "doi"):
-            value = row[field].strip().rstrip("/")
+            value = row[field]
             if not value:
                 continue
-            if field == "title":
+            if field == "paper":
+                value = paper._replace(netloc=paper.netloc.lower(), path=paper.path.rstrip("/"),
+                                       fragment="").geturl()
+            elif field == "title":
                 value = re.sub(r"[\W_]", "", unicodedata.normalize("NFKC", value).casefold())
-            if field == "doi":
+            elif field == "doi":
                 value = value.casefold()
             require(value not in seen[field], f"duplicate {field}")
             seen[field].add(value)
@@ -75,7 +109,7 @@ def short_authors(names):
 
 
 def cell(text):
-    return text.replace("|", r"\|").replace("\n", " ")
+    return re.sub(r"([\[\]|])", r"\\\1", text).replace("<", "&lt;").replace(">", "&gt;")
 
 
 def table(section, rows):
@@ -84,10 +118,7 @@ def table(section, rows):
              "| --- | --- | --- | --- |"]
     for row in rows:
         paper = f"[{cell(row['title'])}]({row['paper']})<br>{cell(short_authors(row['authors']))}"
-        venue = f"{row['venue']} {row['year']}"
-        for track in TRACKS:
-            if row["venue"].endswith(" " + track):
-                venue = venue.replace(f" {track} ", " ") + f" ({track})"
+        venue = venue_label(row)
         links = []
         if row["alternate"]:
             if urlsplit(row["alternate"]).hostname == "iclr.cc":
@@ -95,9 +126,28 @@ def table(section, rows):
             else:
                 links.append(f"[Author version]({row['alternate']})")
         if row["resource"]:
-            links.append(f"[{row['resource']}]({row['resource_url']})")
+            links.append(f"[{cell(row['resource'])}]({row['resource_url']})")
         lines.append(f"| {paper} | {venue} | {cell(row['note'])} | {' · '.join(links)} |")
     return "\n".join(lines + ["", "<!-- /papers -->"])
+
+
+def anchor(heading):
+    """GitHub fragment for the plain-text headings used in the catalogue."""
+    return re.sub(r"[^\w -]", "", heading.lower()).replace(" ", "-")
+
+
+def check_links(markdown, sections=()):
+    ids = [anchor(h) for h in re.findall(r"^#{1,6} (.+)$", markdown, re.MULTILINE)]
+    if len(set(ids)) != len(ids):
+        raise ValueError("Duplicate Markdown heading or anchor")
+    broken = set(re.findall(r"\]\(#([^)]+)\)", markdown)) - set(ids)
+    if broken:
+        raise ValueError("Broken section links: " + ", ".join(sorted(broken)))
+    if sections:
+        topics = markdown.partition("## Browse by topic\n")[2].partition("\n## ")[0]
+        missing = [s for s in sections if f"](#{anchor(s)})" not in topics]
+        if missing:
+            raise ValueError("Missing from Browse by topic: " + ", ".join(missing))
 
 
 def readme(source, rows):
@@ -113,7 +163,9 @@ def readme(source, rows):
     surveys = sum(map(survey, rows))
     summary = f"**{len(rows) - surveys} conference papers · {surveys} published surveys**"
     source = COUNT.sub(f"<!-- count -->{summary}<!-- /count -->", source)
-    return TABLE.sub(lambda m: table(m[1], groups[m[1]]), source)
+    rendered = TABLE.sub(lambda m: table(m[1], groups[m[1]]), source)
+    check_links(rendered, groups)
+    return rendered
 
 
 def bibtex(row):
@@ -135,6 +187,64 @@ def bibtex(row):
     return f"@{kind}{{{row['key']},\n" + ",\n".join(lines) + "\n}\n"
 
 
+def bibliography(rows):
+    entries, links = [], {}
+    start = 1
+    for row in rows:
+        entry = bibtex(row)
+        entries.append(entry)
+        end = start + entry.count("\n") - 1
+        links[row["key"]] = f"papers.bib#L{start}-L{end}"
+        start = end + 2  # One blank line separates entries.
+    return "\n".join(entries), links
+
+
+def venue_index(rows, citations):
+    groups = defaultdict(lambda: defaultdict(list))
+    surveys = []
+    for row in rows:
+        if survey(row):
+            surveys.append(row)
+        else:
+            venue, _ = venue_track(row)
+            groups[venue][row["year"]].append(row)
+    years = sorted({year for editions in groups.values() for year in editions}, reverse=True)
+    lines = [
+        "# Papers by venue and year", "",
+        "[Browse by topic](README.md#browse-by-topic) · [Surveys](#surveys) · [CSV](papers.csv) · [BibTeX](papers.bib)", "",
+        "## Conference papers", "",
+        "Select a count to jump to that edition. Each citation key links to the full BibTeX entry. "
+        "Counts cover this reading list and exclude the surveys listed separately below.", "",
+        "| Conference | Total | " + " | ".join(years) + " |",
+        "| --- | ---: |" + " ---: |" * len(years),
+    ]
+    for venue, editions in sorted(groups.items()):
+        counts = [f"[{len(editions[y])}](#{anchor(venue)}-{y})" if y in editions else "–" for y in years]
+        total = sum(map(len, editions.values()))
+        lines.append(f"| {venue} | {total} | " + " | ".join(counts) + " |")
+
+    def add_table(heading, papers):
+        lines.extend(["", f"## {heading}", "", "| Paper | Topic | BibTeX |", "| --- | --- | --- |"])
+        for row in papers:
+            key = row["key"]
+            paper = f"[{cell(row['title'])}]({row['paper']})"
+            label = venue_label(row) if survey(row) else venue_track(row)[1]
+            if label:
+                paper += f" · {label}"
+            section = row["section"]
+            topic = f"[{section}](README.md#{anchor(section)})"
+            lines.append(f"| {paper} | {topic} | [`{key}`]({citations[key]}) |")
+        lines.extend(["", "[Back to conference index](#conference-papers)"])
+
+    add_table("Surveys", sorted(surveys, key=lambda r: (-int(r["year"]), r["venue"], r["title"])))
+    for venue, editions in sorted(groups.items()):
+        for year in sorted(editions, reverse=True):
+            add_table(f"{venue} {year}", sorted(editions[year], key=lambda r: r["title"].casefold()))
+    rendered = "\n".join(lines) + "\n"
+    check_links(rendered)
+    return rendered
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="report outdated files without rewriting them")
@@ -143,8 +253,10 @@ def main():
         rows = list(csv.DictReader(source))
     validate(rows)
     md = ROOT / "README.md"
+    bib, citations = bibliography(rows)
     outputs = {md: readme(md.read_text(encoding="utf-8"), rows),
-               ROOT / "papers.bib": "\n".join(map(bibtex, rows))}
+               ROOT / "papers.bib": bib,
+               ROOT / "VENUES.md": venue_index(rows, citations)}
     for path, expected in outputs.items():
         if args.check:
             if not path.exists() or path.read_text(encoding="utf-8") != expected:
