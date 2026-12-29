@@ -2,7 +2,7 @@
 
 A reading list on **reinforcement learning for language and multimodal agents**. How does an agent learn which action to take next when it can observe the consequences, but the reward may come much later?
 
-Updated 30 December 2026 · <!-- count -->**36 conference papers · 16 surveys**<!-- /count --> · [CSV](papers.csv) · [BibTeX](papers.bib) · [Suggest a paper](https://github.com/Jiangwen-Dong/Awesome-Agentic-RL/issues/new?template=suggest-paper.yml)
+Updated 30 December 2026 · <!-- count -->**81 conference papers · 16 surveys**<!-- /count --> · [CSV](papers.csv) · [BibTeX](papers.bib) · [Suggest a paper](https://github.com/Jiangwen-Dong/Awesome-Agentic-RL/issues/new?template=suggest-paper.yml)
 
 ## Surveys
 
@@ -124,6 +124,104 @@ An action can span several tokens. A subgoal can span several actions. The metho
 | [Stabilizing Off-Policy Training for Long-Horizon LLM Agents via Turn-Level Importance Sampling and Clipping-Triggered Normalization](https://proceedings.colm.cc/paper_files/paper/2026/hash/708fdc7911f11585ee7161518e509ae6-Abstract-Conference.html)<br>Li et al. | COLM 2026 | Corrects for changes between the policy that collected a trajectory and the one being trained, using turn-level importance weights. | [Code](https://github.com/Cloud0723/SORL) |
 | [Tvcache: A Tool-Value Cache for Post-Training LLM Agents](https://proceedings.mlr.press/v306/kumar26d.html)<br>Kumar et al. | ICML 2026 | Reuses tool outputs during RL training when the full call history matches, preserving state across terminal and database interactions. | [Code](https://github.com/TVCache/TVCache) |
 | [Elastic Horizon: Discovering the Effective Interaction Frontier in Agentic Reinforcement Learning](https://aclanthology.org/2026.emnlp-main.1693/)<br>Zhang et al. | EMNLP 2026 | Adjusts the maximum number of interactions using the lengths of successful episodes, testing when extra turns stop helping on AppWorld and BFCL. | [Code](https://github.com/junjie-meng/ElasticHorizon) |
+
+<!-- /papers -->
+
+## 2. Tools, memory, and search
+
+A tool call produces new evidence. The agent must decide when to call, what to retain, and whether it knows enough to stop.
+
+### Tool selection and execution
+
+<!-- papers: Tool selection and execution -->
+
+| Paper | Venue | Contribution | Resources |
+| --- | --- | --- | --- |
+| [ToolRL: Reward is All Tool Learning Needs](https://proceedings.neurips.cc/paper_files/paper/2025/hash/97c5b2707228e7e3fb67e4ecc2e0e607-Abstract-Conference.html)<br>Qian et al. | NeurIPS 2025 | Varies the granularity and timing of rewards for picking a tool and filling in its arguments, including calls with several parameters. | [Code](https://github.com/qiancheng0/ToolRL) |
+| [Synthetic Data Generation and Multi-Step Reinforcement Learning for Reasoning and Tool Use](https://proceedings.colm.cc/paper_files/paper/2025/hash/9b01333262789ea3a65a5fab4c22feae-Abstract-Conference.html)<br>Goldie et al. | COLM 2025 | Splits synthetic tool-use trajectories at each model action so filtering and policy updates can target individual decisions. |  |
+| [Nemotron-Research-Tool-N1: Exploring Tool-Using Language Models with Reinforced Reasoning](https://proceedings.iclr.cc/paper_files/paper/2026/hash/93b3d975f9a2448964a906199db98a9d-Abstract-Conference.html)<br>Zhang et al. | ICLR 2026 | Tests how far tool calling improves with a binary check on call format and function correctness, without labeled reasoning steps. | [Code](https://github.com/NVlabs/Tool-N1) |
+| [Procedure-Aware Reinforcement Learning for Tool-Augmented Large Language Models](https://proceedings.colm.cc/paper_files/paper/2026/hash/774164b966cc277c82a960934445140d-Abstract-Conference.html)<br>Zheng et al. | COLM 2026 | Scores both the order of tool invocations and the final system state, testing whether a correct endpoint hides invalid intermediate steps. |  |
+| [ToolOmni: Enabling Open-World Tool Use via Agentic learning with Proactive Retrieval and Grounded Execution](https://aclanthology.org/2026.acl-long.1736/)<br>Huang et al. | ACL 2026 | Learns to retrieve unfamiliar tools and invoke them online, with distinct objectives for finding the right tool and executing it successfully. | [Code](https://github.com/Huangsz2021/ToolOmni) |
+| [Robust Tool Use via Fission-GRPO: Learning to Recover from Execution Errors](https://aclanthology.org/2026.acl-long.1880/)<br>Zhang et al. | ACL 2026 | Turns each failed call into a new training problem by adding a diagnostic message and sampling several attempts to recover. | [Code](https://github.com/zxzadm/Fission-GRPO) |
+| [ToolOrchestra: Elevating Intelligence via Efficient Model and Tool Orchestration](https://proceedings.mlr.press/v306/su26d.html)<br>Su et al. | ICML 2026 | Trains a small model to delegate work to tools and other models using rewards for correctness, cost, and user preferences. | [Code](https://github.com/NVlabs/ToolOrchestra) |
+| [Tool-Star: Empowering Multi-Tool Collaborative Web Agent via Reinforcement Learning](https://doi.org/10.1145/3805712.3809712)<br>Dong et al. | SIGIR 2026 | Combines demonstrations with self-critique and hierarchical rewards to teach a web agent how to coordinate several tools. | [Code](https://github.com/RUC-NLPIR/Tool-Star) |
+
+<!-- /papers -->
+
+### Reasoning with code interpreters
+
+<!-- papers: Reasoning with code interpreters -->
+
+| Paper | Venue | Contribution | Resources |
+| --- | --- | --- | --- |
+| [ReTool: Reinforcement Learning for Strategic Tool Use in LLMs](https://proceedings.iclr.cc/paper_files/paper/2026/hash/4038c9208dfc22644c60ad39c24e5c53-Abstract-Conference.html)<br>Feng et al. | ICLR 2026 | Starts from examples that mix reasoning and code, then uses final answers to teach the model when to run Python and inspect the result. | [Code](https://github.com/ReTool-RL/ReTool) |
+| [Agentic RL Scaling Law: Spontaneous Code Execution for Mathematical Problem Solving](https://proceedings.neurips.cc/paper_files/paper/2025/hash/0adea62f2f98c5035aded00d4b2064e6-Abstract-Conference.html)<br>Mai et al. | NeurIPS 2025 | Tracks how often a base model chooses to run Python as RL training progresses without demonstrations of tool use. |  |
+| [SimpleTIR: End-to-End Reinforcement Learning for Multi-Turn Tool-Integrated Reasoning](https://proceedings.iclr.cc/paper_files/paper/2026/hash/0e769ec2c2cd99b6ad69c9d75113e386-Abstract-Conference.html)<br>Xue et al. | ICLR 2026 | Excludes trajectories containing turns with neither code nor an answer from gradient updates, while retaining them when estimating advantages. | [Code](https://github.com/ltzheng/SimpleTIR) |
+| [THOR: Tool-Integrated Hierarchical Optimization via RL for Mathematical Reasoning](https://proceedings.iclr.cc/paper_files/paper/2026/hash/245b7f8357fdc26797ed6714cda5bd94-Abstract-Conference.html)<br>Chang et al. | ICLR 2026 | Rewards both intermediate code generation and the final solution, using interpreter feedback to revise mistakes on math tasks. | [Code](https://github.com/JingMog/THOR) |
+| [R1-Code-Interpreter: LLMs Reason with Code via Supervised and Multi-stage Reinforcement Learning](https://proceedings.iclr.cc/paper_files/paper/2026/hash/90043ebd68500f9efe84fedf860a64f3-Abstract-Conference.html)<br>Chen et al. | ICLR 2026 | Orders tasks by estimated room for improvement as the model learns to issue multiple code queries in one solution. | [Code](https://github.com/yongchao98/R1-Code-Interpreter) |
+| [Agent0: Unleashing Self-Evolving Agents from Zero Data via Tool-Integrated Reasoning](https://proceedings.colm.cc/paper_files/paper/2026/hash/01977a08d8e76cf4df40b5b57407c9eb-Abstract-Conference.html)<br>Xia et al. | COLM 2026 | Trains a task proposer and a tool-using solver together, so the solver’s changing abilities shape the next set of problems. | [Code](https://github.com/aiming-lab/Agent0) |
+
+<!-- /papers -->
+
+### Memory and context management
+
+<!-- papers: Memory and context management -->
+
+| Paper | Venue | Contribution | Resources |
+| --- | --- | --- | --- |
+| [MEM1: Learning to Synergize Memory and Reasoning for Efficient Long-Horizon Agents](https://proceedings.iclr.cc/paper_files/paper/2026/hash/5fc8b3bdfbb9167b5144df5d3fae4616-Abstract-Conference.html)<br>Zhou et al. | ICLR 2026 | Trains an agent to merge new observations into a compact running state, discarding details it no longer needs for the task. | [Code](https://github.com/MIT-MI/MEM1) |
+| [MemAgent: Reshaping Long-Context LLM with Multi-Conv RL-based Memory Agent](https://proceedings.iclr.cc/paper_files/paper/2026/hash/4264ee4376776907c0b87ed70b959585-Abstract-Conference.html)<br>Yu et al. | ICLR 2026 | Reads long documents in chunks and uses RL to learn what to carry forward each time the agent overwrites its memory. | [Code](https://github.com/BytedTsinghua-SIA/MemAgent) |
+| [Look Back to Reason Forward: Revisitable Memory for Long-Context LLM Agents](https://proceedings.iclr.cc/paper_files/paper/2026/hash/7e0dc9ccba0f1333be13a3f9dc2b3138-Abstract-Conference.html)<br>Shi et al. | ICLR 2026 | Lets the agent revisit earlier memory entries and combines feedback on those decisions with reward for the final answer. |  |
+| [Memory-R1: Enhancing Large Language Model Agents to Manage and Utilize Memories via Reinforcement Learning](https://aclanthology.org/2026.acl-long.583/)<br>Yan et al. | ACL 2026 | Uses answer quality to train two policies, one that adds, edits, or deletes memories and another that selects evidence to answer questions. |  |
+| [Agentic Memory: Learning Unified Long-Term and Short-Term Memory Management for Large Language Model Agents](https://aclanthology.org/2026.acl-long.981/)<br>Yu et al. | ACL 2026 | Makes short-term and long-term memory operations available to one policy and trains it in stages to decide when to use each. |  |
+| [Memory-T1: Reinforcement Learning for Temporal Reasoning in Multi-session Agents](https://proceedings.iclr.cc/paper_files/paper/2026/hash/6010a57158b77359f5f531d9af69181c-Abstract-Conference.html)<br>Du et al. | ICLR 2026 | Scores the selection of evidence from past conversations on answer accuracy, grounding, and whether the timing of events is consistent. | [Code](https://github.com/Elvin-Yiming-Du/Memory-T1) |
+| [Scaling Long-Horizon Agent via Context Folding](https://proceedings.mlr.press/v306/sun26x.html)<br>Sun et al. | ICML 2026 | Lets the agent open a separate context for a subtask and replace it with a summary, rewarding effective decomposition along the way. | [Code](https://github.com/sunnweiwei/FoldAgent) |
+| [ContextPilot: Teaching Agents for Proactive Context Management via Fine-grained RL](https://aclanthology.org/2026.emnlp-main.299/)<br>Pan et al. | EMNLP 2026 | Samples alternative context edits at decision points identified by changes in context and uncertainty, then estimates the value of each edit. | [Code](https://github.com/Tencent/ContextPilot) |
+| [Experience-Evolving Multi-Turn Tool-Use Agent with Hybrid Episodic–Procedural Memory](https://proceedings.mlr.press/v306/li26bn.html)<br>Li et al. | ICML 2026 | Builds a graph of tool sequences from past successes and uses the context of earlier episodes to guide exploration on new tasks. | [Code](https://github.com/LISijia-dev/H-EPM) |
+| [Learning to Remember: End-to-End Training of Memory Agents for Long-Context Reasoning](https://aclanthology.org/2026.emnlp-main.1299/)<br>Zhang et al. | EMNLP 2026 | Trains one policy to maintain a memory bank and answer questions, normalizing rewards separately for different types of interaction. | [Code](https://github.com/ictnlp/unified-memory-agent) |
+
+<!-- /papers -->
+
+**Compare what survives a turn.** MEM1 carries forward a compact state. Memory-R1 changes entries in an external store. Context folding keeps the outcome of a subtask and removes the intermediate trace from the working context.
+
+### Search and retrieval
+
+<!-- papers: Search and retrieval -->
+
+| Paper | Venue | Contribution | Resources |
+| --- | --- | --- | --- |
+| [Search-R1: Training LLMs to Reason and Leverage Search Engines with Reinforcement Learning](https://proceedings.colm.cc/paper_files/paper/2025/hash/1377f76686d56439a2bd7a91859972f5-Abstract-Conference.html)<br>Jin et al. | COLM 2025 | Rewards the final answer after multiple searches and masks retrieved text in the loss so the model learns from its own decisions. | [Code](https://github.com/PeterGriffinJin/Search-R1) |
+| [ReSearch: Learning to Reason with Search for LLMs via Reinforcement Learning](https://proceedings.neurips.cc/paper_files/paper/2025/hash/7b3a0d3a0864b66f229c0a9c84f9e950-Abstract-Conference.html)<br>Chen et al. | NeurIPS 2025 | Learns when to issue another search and how to use its results on multi-hop questions without labeled reasoning steps. | [Code](https://github.com/Agent-RL/ReCall) |
+| [LeTS: Learning to Think-and-Search via Process-and-Outcome Reward Hybridization](https://aclanthology.org/2025.emnlp-main.257/)<br>Zhang et al. | EMNLP 2025 | Blends a score for each reasoning and search step with the final answer reward, without requiring additional manual annotations. | [Code](https://github.com/Cheungki/LeTS) |
+| [Information Gain-based Policy Optimization: A Simple and Effective Approach for Multi-Turn Search Agents](https://proceedings.iclr.cc/paper_files/paper/2026/hash/aadaedf7fc275bf68ad217bf1b38626e-Abstract-Conference.html)<br>Wang et al. | ICLR 2026 | Rewards a search turn according to how much it increases the policy’s probability of producing the correct answer. | [Code](https://github.com/GuoqingWang1/IGPO) |
+| [Enhancing LLM-based Search Agents via Contribution Weighted Group Relative Policy Optimization](https://aclanthology.org/2026.acl-long.1462/)<br>Wang et al. | ACL 2026 | Uses a judge’s assessment of retrieval utility and reasoning quality to weight each search round’s contribution to the policy update. | [Code](https://github.com/zsxmwjz/CW-GRPO) |
+| [CoSearch: Joint Training of Reasoning and Document Ranking via Reinforcement Learning for Agentic Search](https://proceedings.colm.cc/paper_files/paper/2026/hash/a5c47c1b7adf19e8dc633812a4acf6d2-Abstract-Conference.html)<br>Zeng et al. | COLM 2026 | Trains the question-answering agent and document ranker together, grouping similar subqueries to compare rankings across different search paths. | [Code](https://github.com/snap-research/CoSearch) |
+| [CuSearch: Curriculum Rollout Sampling via Search Depth for Agentic RAG](https://proceedings.colm.cc/paper_files/paper/2026/hash/3dd7bc009dbdb4f80566575af2ba4f4f-Abstract-Conference.html)<br>Shen et al. | COLM 2026 | Allocates more of a fixed training budget to trajectories with deeper searches, which contain more decisions about retrieval. | [Code](https://github.com/MrToser/CuSearch) |
+| [ReSeek: A Self-Correcting Framework for Search Agents with Instructive Rewards](https://proceedings.mlr.press/v306/li26gq.html)<br>Li et al. | ICML 2026 | Adds an action for judging evidence and replanning a failed search, rewarding both factual accuracy and usefulness to the question. | [Code](https://github.com/TencentBAC/ReSeek) |
+| [Graph-R1: Towards Agentic GraphRAG Framework via End-to-end Reinforcement Learning](https://proceedings.mlr.press/v306/luo26c.html)<br>Luo et al. | ICML 2026 | Trains an agent to query a knowledge hypergraph over multiple rounds, using retrieved facts to determine the next search. | [Code](https://github.com/LHRLAB/Graph-R1) |
+| [KARL: Reinforcement Learning for LLM Agents on Multi-Turn Knowledge-Intensive Agentic Tasks](https://aclanthology.org/2026.acl-long.2196/)<br>Sun et al. | ACL 2026 | Adds a curiosity reward to encourage the agent to seek missing information as it works through tasks involving structured knowledge. | [Code](https://github.com/THUDM/KARL) |
+
+<!-- /papers -->
+
+**Compare the reward.** Search-R1 scores the final answer. IGPO measures the change in answer probability after an interaction. CoSearch also trains the ranker. When comparing results, check which corpus, retriever, and search budget each agent could use.
+
+### Web and literature research
+
+<!-- papers: Web and literature research -->
+
+| Paper | Venue | Contribution | Resources |
+| --- | --- | --- | --- |
+| [PaSa: An LLM Agent for Comprehensive Academic Paper Search](https://aclanthology.org/2025.acl-long.572/)<br>He et al. | ACL 2025 | Trains a paper-search agent on synthetic scholarly queries to decide which searches to run, which papers to read, and which references to keep. | [Code](https://github.com/bytedance/pasa) |
+| [PaperSearchQA: Learning to Search and Reason over Scientific Papers with RLVR](https://aclanthology.org/2026.eacl-long.88/)<br>Burgess et al. | EACL 2026 | Trains and evaluates search policies on factual questions over a corpus of 16 million biomedical abstracts. | [Code](https://github.com/jmhb0/PaperSearchQA) |
+| [DeepResearcher: Scaling Deep Research via Reinforcement Learning in Real-world Environments](https://aclanthology.org/2025.emnlp-main.22/)<br>Zheng et al. | EMNLP 2025 | Trains on live web searches, using browsing agents to extract evidence from pages that differ in format and reliability. | [Code](https://github.com/GAIR-NLP/DeepResearcher) |
+| [WebDancer: Towards Autonomous Information Seeking Agency](https://proceedings.neurips.cc/paper_files/paper/2025/hash/af043aee9cb137785d93195c6cf4cd96-Abstract-Conference.html)<br>Wu et al. | NeurIPS 2025 | Builds a web agent from sampled browsing demonstrations and then uses RL to improve how it gathers information on unfamiliar questions. | [Code](https://github.com/Alibaba-NLP/DeepResearch/tree/main/WebAgent/WebDancer) |
+| [WebSailor-V2: Bridging the Chasm to Proprietary Agents via Synthetic Data and Scalable Reinforcement Learning](https://proceedings.iclr.cc/paper_files/paper/2026/hash/9760f18785acf535321e50405fd36578-Abstract-Conference.html)<br>Li et al. | ICLR 2026 | Pairs synthetic questions built from a knowledge graph with two training environments, a simulator for iteration and the live web for final training. | [Code](https://github.com/Alibaba-NLP/DeepResearch/tree/main/WebAgent/WebSailor-V2) |
+| [Unlocking Long-Horizon Agentic Search with Large-Scale End-to-End RL](https://proceedings.iclr.cc/paper_files/paper/2026/hash/af125cae03cf4c7198f93060a7edec1f-Abstract-Conference.html)<br>Gao et al. | ICLR 2026 | Synthesizes questions in two stages and trains one search policy over long runs that allow up to 128 actions. | [Code](https://github.com/inclusionAI/ASearcher) |
+| [IterResearch: Rethinking Long-Horizon Agents with Interaction Scaling](https://proceedings.iclr.cc/paper_files/paper/2026/hash/3369a3b268a86804237ef4702ac99ed3-Abstract-Conference.html)<br>Chen et al. | ICLR 2026 | Rebuilds the working context around a running report and discounts rewards to encourage efficient exploration over many searches. | [Code](https://github.com/Chen-GX/IterResearch) |
+| [Search Self-Play: Pushing the Frontier of Agent Capability without Supervision](https://proceedings.iclr.cc/paper_files/paper/2026/hash/6ac12f42db406e6be14d669884e73212-Abstract-Conference.html)<br>Lu et al. | ICLR 2026 | Uses the same model to pose verifiable search questions and solve them, increasing difficulty as the solver improves. | [Code](https://github.com/Qwen-Applications/SSP) |
+| [Fake It Till You Make It: Training Deep-Search Agents in Synthetic Search Environments](https://aclanthology.org/2026.emnlp-main.928/)<br>Xue et al. | EMNLP 2026 | Constructs tasks and a simulated search engine together so the agent can learn to query and browse entirely within a synthetic web. |  |
+| [Chaining the Evidence: Robust Reinforcement Learning for Deep Search Agents with Citation-Aware Rubric Rewards](https://aclanthology.org/2026.acl-long.950/)<br>Zhang et al. | ACL 2026 | Splits a question into checkable subclaims and rewards the agent for connecting them with citations that support each link. |  |
+| [DEEPRUBRIC: Evidence-Tree Rubric Supervision for Efficient Reinforcement Learning of Deep Research Agents](https://aclanthology.org/2026.emnlp-main.2267/)<br>Zhu et al. | EMNLP 2026 | Builds a tree of evidence before writing a research question, then uses the resulting evaluation criteria to reward the agent’s report. | [Code](https://github.com/ZMingHang/DeepRubric-Code) |
 
 <!-- /papers -->
 
