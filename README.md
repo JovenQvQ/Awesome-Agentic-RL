@@ -2,7 +2,7 @@
 
 A reading list on **reinforcement learning for language and multimodal agents**. How does an agent learn which action to take next when it can observe the consequences, but the reward may come much later?
 
-Updated 30 December 2026 · <!-- count -->**147 conference papers · 16 surveys**<!-- /count --> · [CSV](papers.csv) · [BibTeX](papers.bib) · [Suggest a paper](https://github.com/Jiangwen-Dong/Awesome-Agentic-RL/issues/new?template=suggest-paper.yml)
+Updated 30 December 2026 · <!-- count -->**173 conference papers · 16 surveys**<!-- /count --> · [CSV](papers.csv) · [BibTeX](papers.bib) · [Suggest a paper](https://github.com/Jiangwen-Dong/Awesome-Agentic-RL/issues/new?template=suggest-paper.yml)
 
 ## Surveys
 
@@ -155,7 +155,7 @@ A tool call produces new evidence. The agent must decide when to call, what to r
 | Paper | Venue | Contribution | Resources |
 | --- | --- | --- | --- |
 | [ReTool: Reinforcement Learning for Strategic Tool Use in LLMs](https://proceedings.iclr.cc/paper_files/paper/2026/hash/4038c9208dfc22644c60ad39c24e5c53-Abstract-Conference.html)<br>Feng et al. | ICLR 2026 | Starts from examples that mix reasoning and code, then uses final answers to teach the model when to run Python and inspect the result. | [Code](https://github.com/ReTool-RL/ReTool) |
-| [Agentic RL Scaling Law: Spontaneous Code Execution for Mathematical Problem Solving](https://proceedings.neurips.cc/paper_files/paper/2025/hash/0adea62f2f98c5035aded00d4b2064e6-Abstract-Conference.html)<br>Mai et al. | NeurIPS 2025 | Tracks how often a base model chooses to run Python as RL training progresses without demonstrations of tool use. |  |
+| [Agentic RL Scaling Law: Spontaneous Code Execution for Mathematical Problem Solving](https://proceedings.neurips.cc/paper_files/paper/2025/hash/0adea62f2f98c5035aded00d4b2064e6-Abstract-Conference.html)<br>Mai et al. | NeurIPS 2025 | Tracks how often a base model chooses to run Python as RL training progresses without demonstrations of tool use. | [Code](https://github.com/yyht/openrlhf_async_pipline) |
 | [SimpleTIR: End-to-End Reinforcement Learning for Multi-Turn Tool-Integrated Reasoning](https://proceedings.iclr.cc/paper_files/paper/2026/hash/0e769ec2c2cd99b6ad69c9d75113e386-Abstract-Conference.html)<br>Xue et al. | ICLR 2026 | Excludes trajectories containing turns with neither code nor an answer from gradient updates, while retaining them when estimating advantages. | [Code](https://github.com/ltzheng/SimpleTIR) |
 | [THOR: Tool-Integrated Hierarchical Optimization via RL for Mathematical Reasoning](https://proceedings.iclr.cc/paper_files/paper/2026/hash/245b7f8357fdc26797ed6714cda5bd94-Abstract-Conference.html)<br>Chang et al. | ICLR 2026 | Rewards both intermediate code generation and the final solution, using interpreter feedback to revise mistakes on math tasks. | [Code](https://github.com/JingMog/THOR) |
 | [R1-Code-Interpreter: LLMs Reason with Code via Supervised and Multi-stage Reinforcement Learning](https://proceedings.iclr.cc/paper_files/paper/2026/hash/90043ebd68500f9efe84fedf860a64f3-Abstract-Conference.html)<br>Chen et al. | ICLR 2026 | Orders tasks by estimated room for improvement as the model learns to issue multiple code queries in one solution. | [Code](https://github.com/yongchao98/R1-Code-Interpreter) |
@@ -388,6 +388,72 @@ A partner’s reply changes what an agent can observe. Check who supplies that r
 | [MARSHAL: Incentivizing Multi-Agent Reasoning via Self-Play with Strategic LLMs](https://proceedings.iclr.cc/paper_files/paper/2026/hash/0b1b52b624ce69e0241eac91f8df0bce-Abstract-Conference.html)<br>Yuan et al. | ICLR 2026 | Assigns credit by turn and normalizes it separately for each player during self-play in cooperative and competitive games. | [Code](https://github.com/thu-nics/MARSHAL) |
 | [Opponent Shaping in LLM Agents](https://proceedings.iclr.cc/paper_files/paper/2026/hash/0f705a932553c08ebf0d1bc520b7cbc6-Abstract-Conference.html)<br>Segura et al. | ICLR 2026 | Tests whether a policy can influence how its partners learn across repeated games, including coordination problems and social dilemmas. | [Code](https://github.com/martaemili/shape-llm) |
 | [Strat-Reasoner: Reinforcing Strategic Reasoning of LLMs in Multi-Agent Games](https://proceedings.mlr.press/v306/he26u.html)<br>He et al. | ICML 2026 | Incorporates predictions about other players’ reasoning and compares intermediate reasoning across players to supply an additional training signal. | [Code](https://github.com/ydhe1012/Strat-Reasoner) |
+
+<!-- /papers -->
+
+## 5. Training environments and evaluation
+
+Check what the environment can verify. A benchmark that exposes database state can score a transition directly. A web research task may need separate checks for retrieval, evidence use, and the final answer.
+
+### Environments and training frameworks
+
+<!-- papers: Environments and training frameworks -->
+
+| Paper | Venue | Contribution | Resources |
+| --- | --- | --- | --- |
+| [LMRL Gym: Benchmarks for Multi-Turn Reinforcement Learning with Language Models](https://proceedings.mlr.press/v267/abdulhai25a.html)<br>Abdulhai et al. | ICML 2025 | Pairs eight dialogue and decision-making tasks with implementations of both offline value learning and online policy optimization. | [Code](https://github.com/abdulhaim/LMRL-Gym) |
+| [AgentGym-RL: An Open-Source Framework to Train LLM Agents for Long-Horizon Decision Making via Multi-Turn RL](https://proceedings.iclr.cc/paper_files/paper/2026/hash/1571ce1ff735be4551db50887043726e-Abstract-Conference.html)<br>Xi et al. | ICLR 2026 | Starts agents on short interactions and progressively increases how many decisions they can make before an episode ends. | [Code](https://github.com/WooooDyy/AgentGym-RL) |
+| [ARLArena: A Unified Framework for Stable Agentic Reinforcement Learning](https://proceedings.mlr.press/v306/wang26kv.html)<br>Wang et al. | ICML 2026 | Isolates four choices in policy-gradient training, including how updates are clipped, to identify sources of instability across tasks. | [Code](https://github.com/WillDreamer/ARL-Arena) |
+| [MobileGym: A Verifiable and Highly Parallel Simulation Platform for Mobile GUI Agent Research](https://aclanthology.org/2026.emnlp-main.1009/)<br>Wu et al. | EMNLP 2026 | Makes app states easy to copy, edit, and compare, using the same programmatic checks for evaluation and intermediate rewards. | [Project](https://mobilegym.github.io/) |
+| [TRIP-Bench: A Benchmark for Long-Horizon Interactive Agents in Real-World Scenarios](https://proceedings.mlr.press/v306/shen26j.html)<br>Shen et al. | ICML 2026 | Tests travel planners against changing requests and global constraints and trains them with rewards based on progress across turns. |  |
+| [MedAgentGym: A Scalable Agentic Training Environment for Code-Centric Reasoning in Biomedical Data Science](https://proceedings.iclr.cc/paper_files/paper/2026/hash/911ca386fecaf7ebac35bb64733050fc-Abstract-Conference.html)<br>Xu et al. | ICLR 2026 | Compares online and offline RL for agents that write and run code to answer biomedical data analysis questions. | [Code](https://github.com/wshi83/MedAgentGym) |
+
+<!-- /papers -->
+
+### Generating tasks and environments
+
+<!-- papers: Generating tasks and environments -->
+
+| Paper | Venue | Contribution | Resources |
+| --- | --- | --- | --- |
+| [Procedural Environment Generation for Tool-Use Agents](https://aclanthology.org/2025.emnlp-main.936/)<br>Sullivan et al. | EMNLP 2025 | Generates interactive tools and tasks that combine them, then tests how training on these synthetic interactions transfers to other tool suites. | [Code](https://github.com/coli-saar/randomworld) |
+| [TaskCraft: Automated Generation of Agentic Tasks](https://proceedings.iclr.cc/paper_files/paper/2026/hash/48644509339cb3076f7b0407c7588af6-Abstract-Conference.html)<br>Shi et al. | ICLR 2026 | Extends simple tasks with longer chains of actions or additional branches, checking each extension before using it in training. | [Code](https://github.com/OPPO-PersonalAI/TaskCraft) |
+| [DIVE: Scaling Diversity in Agentic Task Synthesis for Generalizable Tool Use](https://proceedings.mlr.press/v306/chen26gj.html)<br>Chen et al. | ICML 2026 | Runs tools first and derives tasks from the resulting evidence, testing how tool diversity affects generalization under a fixed budget. | [Code](https://github.com/sheep333c/DIVE) |
+| [Agent World Model: Infinity Synthetic Environments for Agentic Reinforcement Learning](https://proceedings.mlr.press/v306/wang26jh.html)<br>Wang et al. | ICML 2026 | Builds 1,000 executable environments backed by databases, letting agents change persistent state and receive rewards based on those changes. | [Code](https://github.com/Snowflake-Labs/agent-world-model) |
+| [InfiniteWeb: Scalable Web Environment Synthesis for GUI Agent Training](https://aclanthology.org/2026.acl-long.1313/)<br>Zhang et al. | ACL 2026 | Generates linked websites alongside task evaluators and tests whether agents trained on the synthetic sites transfer to other web tasks. | [Code](https://github.com/microsoft/FIVE-UI-Evol/tree/main/InfiniteWeb) |
+| [Mock Worlds, Real Skills: Building Small Agentic Language Models with Synthetic Tasks, Simulated Environments, and Rubric-Based Rewards](https://aclanthology.org/2026.acl-long.570/)<br>Lyu et al. | ACL 2026 | Pairs incomplete requests with simulated users and tools so agents can learn to ask for missing details before acting. | [Code](https://github.com/haruhi-sudo/SYNTHAGENT) |
+| [AutoForge: Automated Environment Synthesis for Agentic Reinforcement Learning](https://aclanthology.org/2026.emnlp-main.837/)<br>Cai et al. | EMNLP 2026 | Generates checkable tasks across simulated environments and estimates advantages within each environment to account for differences in user behavior. |  |
+
+<!-- /papers -->
+
+### Training failures and transfer
+
+<!-- papers: Training failures and transfer -->
+
+| Paper | Venue | Contribution | Resources |
+| --- | --- | --- | --- |
+| [RAGEN-2: Reasoning Collapse in Agentic RL](https://proceedings.mlr.press/v306/wang26bn.html)<br>Wang et al. | ICML 2026 | Shows how an agent can produce varied text yet ignore the input, and tests whether prioritizing prompts with varied rewards prevents this collapse. | [Code](https://github.com/mll-lab-nu/RAGEN) |
+| [On Group Relative Policy Optimization Collapse in Agent Search: The Lazy Likelihood-Displacement](https://proceedings.mlr.press/v306/deng26k.html)<br>Deng et al. | ICML 2026 | Tracks the falling likelihood of both correct and incorrect answers during search training as an early warning of policy collapse. | [Code](https://github.com/vengdeng/LLDS-On-Group-Relative-Policy-Optimization-Collapse-in-Search-R1) |
+| [Peak-Then-Collapse and the Four Interface Channels of Knowledge-Graph Tool Use](https://aclanthology.org/2026.emnlp-main.443/)<br>Sun and Kazakov | EMNLP 2026 | Compares seven reward designs for knowledge-graph navigation and tests how much agents can learn from an empty result with no explanation. | [Code](https://github.com/TiandaSun/KG_GRPO) |
+| [Reasoning and Tool-use Compete in Agentic RL:From Quantifying Interference to Disentangled Tuning](https://aclanthology.org/2026.emnlp-main.1036/)<br>Li et al. | EMNLP 2026 | Measures how gradients for reasoning and tool use interfere and tests whether updating the two behaviors separately reduces that interference. | [Code](https://github.com/liyu199809/Disentangled-Action-Reasoning-Tuning-for-Agentic-RL) |
+| [On Effectiveness and Efficiency of Agentic Tool-calling and RL Training](https://proceedings.mlr.press/v306/liu26de.html)<br>Liu et al. | ICML 2026 | Measures how prompts, random seeds, and retained history change tool-calling scores and identifies training runs that provide no useful reward differences. |  |
+| [What Does Vision Tool-Use Reinforcement Learning Really Learn? Disentangling Tool-Induced and Intrinsic Effects for Crop-and-Zoom](https://proceedings.mlr.press/v306/ma26as.html)<br>Ma et al. | ICML 2026 | Tests the same checkpoints with and without crop and zoom tools to distinguish better visual reasoning from fewer tool-induced mistakes. | [Code](https://github.com/GAIR-NLP/Med) |
+| [Can Agents Generalize to the Open World? Unveiling the Fragility of Static Training in Tool Use](https://proceedings.mlr.press/v306/wu26al.html)<br>Wu et al. | ICML 2026 | Changes queries, actions, observations, and domains in a controlled sandbox to isolate where a trained tool policy fails to transfer. | [Code](https://github.com/NJUAgent/OpenAgent) |
+| [One Frozen Simulator Is Not Enough: Simulator Collapse in Multi-Agent RL](https://aclanthology.org/2026.emnlp-main.790/)<br>Yu et al. | EMNLP 2026 | Shows how a policy can overfit one simulated user and compares strategies for preserving behavioral diversity when training with a simulator. | [Code](https://github.com/CHATS-lab/scope_usim) |
+
+<!-- /papers -->
+
+### Reliability and reward hacking
+
+<!-- papers: Reliability and reward hacking -->
+
+| Paper | Venue | Contribution | Resources |
+| --- | --- | --- | --- |
+| [Proof-of-Use: Mitigating tool-call hacking in Deep Research Agents](https://aclanthology.org/2026.emnlp-main.1664/)<br>Ma et al. | EMNLP 2026 | Requires evidence identifiers during a search and scores whether the cited material supports the answer, targeting calls that only appear useful. |  |
+| [To Answer or to Abstain: Mitigating Search-Agent Hallucinations via Abstention-Aware Reinforcement Learning](https://aclanthology.org/2026.emnlp-main.161/)<br>Zhang et al. | EMNLP 2026 | Adapts the reward for declining to answer to the difficulty of a query and reports how precision changes as agents abstain more often. | [Code](https://github.com/zfj1998/AWA-RL) |
+| [Learning When to Act or Refuse: Guarding Agentic Reasoning Models for Safe Multi-Step Tool Use](https://proceedings.mlr.press/v306/agarwal26e.html)<br>Agarwal et al. | ICML 2026 | Learns when to act or refuse from pairwise comparisons of tool-use trajectories and evaluates whether the agent still completes benign tasks. |  |
+| [Agentic Reinforcement Learning for Search Misaligns Instruction-Tuning](https://aclanthology.org/2026.emnlp-main.2440/)<br>Yang et al. | EMNLP 2026 | Compares the safety of intermediate searches and final responses after RL training, finding cases where a refusal masks an unsafe earlier query. | [Code](https://github.com/Yushi-Y/RL-search-align) |
+| [Reward Hacking Benchmark: Measuring Exploits in LLM Agents with Tool Use](https://proceedings.mlr.press/v306/thaman26a.html)<br>Thaman | ICML 2026 | Compares independent and chained tool tasks to measure when agents obtain reward by taking shortcuts that bypass the intended work. |  |
 
 <!-- /papers -->
 
