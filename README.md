@@ -6,6 +6,8 @@ Updated 30 December 2026 · <!-- count -->**193 conference papers · 16 publishe
 
 ## Browse by topic
 
+[First reading path](#a-first-reading-path) · [Selection criteria](#selection-criteria) · [Contributing](#contributing)
+
 | Area | Topics |
 | --- | --- |
 | [Surveys](#surveys) | [Training](#surveys-on-agent-training) · [Components and tasks](#surveys-by-component-and-task) |
@@ -27,9 +29,11 @@ For an overview, start with [The Landscape of Agentic Reinforcement Learning for
 
 ## Selection criteria
 
-The research sections cover published papers from leading conferences. An agent takes an action, observes what changed, and can use that information in a later decision. Reinforcement learning updates a policy or a value estimate from rewards or preferences. Offline learning from recorded interactions and studies that directly evaluate this training process also qualify.
+An agent takes an action, observes what changed, and can use that information in a later decision. Reinforcement learning updates a policy or a value estimate from rewards or preferences. Offline learning from recorded interactions and studies that directly evaluate this training process also qualify.
 
-Surveys include peer-reviewed journal articles, conference surveys, and clearly labeled Findings papers. We exclude preprint-only work, workshops, and acceptance announcements. Each title links to the publication record. **Open copy** links to a freely available version. Resource links point to material from the authors.
+Research papers come from the published proceedings of ACL, COLM, CVPR, EACL, EMNLP, ICCV, ICLR, ICML, NAACL, NeurIPS, and SIGIR. Surveys also include peer-reviewed journal articles, conference survey tracks, and clearly labeled Findings papers. We exclude preprint-only work, workshops, and acceptance announcements.
+
+Each title links to the publication record. **Open copy** links to a freely available version. Resource links point to material from the authors. Use the [CSV](papers.csv) to filter by venue, year, or topic and the [BibTeX file](papers.bib) for full citations.
 
 ## Surveys
 
@@ -69,6 +73,8 @@ The first group covers how agents learn. The second includes broader surveys for
 
 <!-- /papers -->
 
+[Back to topics](#browse-by-topic)
+
 ## 1. Learning from interaction
 
 An action can span several tokens. A subgoal can span several actions. The methods below differ in which of those units they score, and how they use the score to update the policy.
@@ -105,6 +111,8 @@ An action can span several tokens. A subgoal can span several actions. The metho
 | [EPO: Hierarchical LLM Agents with Environment Preference Optimization](https://aclanthology.org/2024.emnlp-main.367/)<br>Zhao et al. | EMNLP 2024 | Uses visual and textual feedback from a simulated household to rank both proposed subgoals and the actions that carry them out. | [Code](https://github.com/kevinz8866/EPO) |
 
 <!-- /papers -->
+
+**Which model learns from a mistake?** In Retroformer, the model that writes the reflection learns to give better advice. In Reflect-RL, the reflection model stays fixed while the policy learns how to use its advice.
 
 ### Credit across turns
 
@@ -173,6 +181,8 @@ An action can span several tokens. A subgoal can span several actions. The metho
 | [Elastic Horizon: Discovering the Effective Interaction Frontier in Agentic Reinforcement Learning](https://aclanthology.org/2026.emnlp-main.1693/)<br>Zhang et al. | EMNLP 2026 | Adjusts the maximum number of interactions using the lengths of successful episodes, testing when extra turns stop helping on AppWorld and BFCL. | [Code](https://github.com/junjie-meng/ElasticHorizon) |
 
 <!-- /papers -->
+
+[Back to topics](#browse-by-topic)
 
 ## 2. Tools, memory, and search
 
@@ -254,6 +264,8 @@ A tool call produces new evidence. The agent must decide when to call, what to r
 
 **Compare the reward.** Search-R1 scores the final answer. IGPO measures the change in answer probability after an interaction. CoSearch also trains the ranker. When comparing results, check which corpus, retriever, and search budget each agent could use.
 
+**What makes a search useful?** Compare the final answer reward in Search-R1 with the step scores in LeTS. Information Gain-based Policy Optimization measures how much the new evidence increases the probability of the correct answer.
+
 ### Web and literature research
 
 <!-- papers: Web and literature research -->
@@ -273,6 +285,8 @@ A tool call produces new evidence. The agent must decide when to call, what to r
 | [DEEPRUBRIC: Evidence-Tree Rubric Supervision for Efficient Reinforcement Learning of Deep Research Agents](https://aclanthology.org/2026.emnlp-main.2267/)<br>Zhu et al. | EMNLP 2026 | Builds a tree of evidence before writing a research question, then uses the resulting evaluation criteria to reward the agent’s report. | [Code](https://github.com/ZMingHang/DeepRubric-Code) |
 
 <!-- /papers -->
+
+[Back to topics](#browse-by-topic)
 
 ## 3. Computers, code, and perception
 
@@ -312,6 +326,8 @@ The environment determines what feedback is available. An app can expose a scree
 <!-- /papers -->
 
 **Compare the data budget.** Digi-Q learns from recorded experience. DigiRL adds interaction with Android. DistRL changes how devices collect that experience. Compare their access to live devices alongside task success.
+
+**How much device access does training require?** Start with Digi-Q for learning from recorded actions, DigiRL for the move to live interaction, and DistRL for collecting experience on several devices at once.
 
 ### Programming and software engineering
 
@@ -389,6 +405,8 @@ The environment determines what feedback is available. An app can expose a scree
 
 <!-- /papers -->
 
+[Back to topics](#browse-by-topic)
+
 ## 4. Learning with people and other agents
 
 A partner’s reply changes what an agent can observe. Check who supplies that reply, who receives the reward, and whether the partner’s policy also changes during training.
@@ -431,6 +449,8 @@ A partner’s reply changes what an agent can observe. Check who supplies that r
 
 <!-- /papers -->
 
+**Who gets updated?** Compare AgentPO, which trains a collaborator within a fixed team, with CoMAS, where participants learn from one another during discussion. For a broader view of coordination, see [Awesome Multiagent Systems](https://github.com/Jiangwen-Dong/Awesome-Multiagent-Systems).
+
 ### Strategic interaction and self-play
 
 <!-- papers: Strategic interaction and self-play -->
@@ -446,6 +466,8 @@ A partner’s reply changes what an agent can observe. Check who supplies that r
 | [Strat-Reasoner: Reinforcing Strategic Reasoning of LLMs in Multi-Agent Games](https://proceedings.mlr.press/v306/he26u.html)<br>He et al. | ICML 2026 | Incorporates predictions about other players’ reasoning and compares intermediate reasoning across players to supply an additional training signal. | [Code](https://github.com/ydhe1012/Strat-Reasoner) |
 
 <!-- /papers -->
+
+[Back to topics](#browse-by-topic)
 
 ## 5. Training environments and evaluation
 
@@ -501,6 +523,8 @@ Check what the environment can verify. A benchmark that exposes database state c
 
 <!-- /papers -->
 
+**Does the input matter?** Reading and Acting while Blindfolded removes meaning from game text and checks whether scores fall. RAGEN-2 tests whether the agent’s reasoning changes across inputs. Both are useful checks when a high score seems surprising.
+
 ### Reliability and reward hacking
 
 <!-- papers: Reliability and reward hacking -->
@@ -514,6 +538,8 @@ Check what the environment can verify. A benchmark that exposes database state c
 | [Reward Hacking Benchmark: Measuring Exploits in LLM Agents with Tool Use](https://proceedings.mlr.press/v306/thaman26a.html)<br>Thaman | ICML 2026 | Compares independent and chained tool tasks to measure when agents obtain reward by taking shortcuts that bypass the intended work. |  |
 
 <!-- /papers -->
+
+[Back to topics](#browse-by-topic)
 
 ## Contributing
 
