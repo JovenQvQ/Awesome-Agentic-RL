@@ -12,8 +12,8 @@ TABLE = re.compile(r"<!-- papers: ([^\n]+?) -->\n.*?<!-- /papers -->", re.DOTALL
 COUNT = re.compile(r"<!-- count -->.*?<!-- /count -->")
 FIELDS = ("key", "section", "title", "authors", "venue", "year", "paper", "alternate",
           "resource", "resource_url", "note", "publication", "doi", "volume", "number", "pages")
-JOURNALS = {"ACM Computing Surveys", "AI Open", "TMLR"}
-TRACKS = ("Findings", "Survey Track", "Datasets and Benchmarks")
+JOURNALS = {"ACM Computing Surveys", "AI Open", "IEEE TNNLS", "TMLR"}
+TRACKS = ("Findings", "Survey Track", "Datasets and Benchmarks", "Applied Data Science")
 
 
 def survey(row):
@@ -117,10 +117,11 @@ def readme(source, rows):
 
 
 def bibtex(row):
-    journal = row["venue"] in JOURNALS
-    kind = "article" if journal else "inproceedings"
+    # AAAI registers its proceedings with Crossref as articles with a volume and issue.
+    article = row["venue"] in JOURNALS or row["venue"] == "AAAI"
+    kind = "article" if article else "inproceedings"
     fields = {"title": "{" + row["title"] + "}", "author": row["authors"],
-              "journal" if journal else "booktitle": row["publication"], "year": row["year"],
+              "journal" if article else "booktitle": row["publication"], "year": row["year"],
               "volume": row["volume"], "number": row["number"],
               "pages": re.sub(r"[-–]+", "--", row["pages"]), "doi": row["doi"], "url": row["paper"]}
     if row["venue"] == "ICML":
