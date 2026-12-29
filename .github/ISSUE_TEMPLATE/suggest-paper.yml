@@ -1,0 +1,47 @@
+name: Suggest a paper
+description: Recommend a published conference paper or survey on agentic reinforcement learning.
+title: "Paper suggestion — "
+body:
+  - type: markdown
+    attributes:
+      value: Please add the paper title to the issue title and check the [reading list](https://github.com/Jiangwen-Dong/Awesome-Agentic-RL#readme) for earlier versions.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Type of paper
+      options:
+        - Conference research paper
+        - Survey or review
+    validations:
+      required: true
+  - type: input
+    id: publication
+    attributes:
+      label: Publication record
+      description: Link to the proceedings, the published OpenReview record, or the journal article.
+      placeholder: https://...
+    validations:
+      required: true
+  - type: input
+    id: venue
+    attributes:
+      label: Venue, year, and track
+      placeholder: ICML 2026
+    validations:
+      required: true
+  - type: textarea
+    id: rationale
+    attributes:
+      label: How does this paper fit?
+      description: Describe an action the agent takes, what it observes, and how the learning signal affects the policy. For a survey, explain which question it helps readers answer.
+    validations:
+      required: true
+  - type: input
+    id: section
+    attributes:
+      label: Suggested section
+  - type: textarea
+    id: resources
+    attributes:
+      label: Resources from the authors
+      description: Link to any code, data, models, project page, or survey bibliography released by the authors.
