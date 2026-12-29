@@ -13,7 +13,7 @@ COUNT = re.compile(r"<!-- count -->.*?<!-- /count -->")
 FIELDS = ("key", "section", "title", "authors", "venue", "year", "paper", "alternate",
           "resource", "resource_url", "note", "publication", "doi", "volume", "number", "pages")
 CONFERENCES = {
-    "AAAI", "ACL", "COLM", "CVPR", "EACL", "EMNLP", "ICCV", "ICLR", "ICML",
+    "AAAI", "AAMAS", "ACL", "COLM", "CVPR", "EACL", "EMNLP", "ICCV", "ICLR", "ICML",
     "KDD", "KDD Applied Data Science", "NAACL", "NeurIPS",
     "NeurIPS Datasets and Benchmarks", "SIGIR", "WWW",
 }

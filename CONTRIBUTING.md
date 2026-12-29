@@ -14,9 +14,15 @@ Distinguish training from evaluation. A policy trained on single decisions can q
 
 Use the archival record of a leading conference. Look in the [ACL Anthology](https://aclanthology.org/), [PMLR](https://proceedings.mlr.press/), [ICLR](https://proceedings.iclr.cc/), [NeurIPS](https://proceedings.neurips.cc/), or [COLM](https://proceedings.colm.cc/) proceedings, or use the publisher's DOI. For ICLR years before the proceedings archive, link the published OpenReview record and include the conference page.
 
-Exclude workshops, preprint-only papers, submissions, and acceptance announcements. Check for earlier entries under a different title. Use the conference year and the published paper’s author order. When an index disagrees with the proceedings, check the PDF byline and any official corrections. Use the journal issue year for surveys, or the online publication year if there is no issue yet.
+Exclude workshops, extended abstracts, preprint-only papers, submissions, and acceptance announcements. Check for earlier entries under a different title. Use the conference year and the published paper’s author order. When an index disagrees with the proceedings, check the PDF byline and any official corrections. Use the journal issue year for surveys, or the online publication year if there is no issue yet.
 
 Surveys have their own section. They may appear in a journal, a conference survey track, or another peer-reviewed proceedings volume. A survey should explain the learning problem or a specific part of the agent's interaction loop.
+
+### When records disagree
+
+Check the first page before replacing a byline with an automatic export. The catalogue follows the printed bylines for [MobileRL](https://proceedings.iclr.cc/paper_files/paper/2026/file/3b6aaffec941f98930753fa6d6de7263-Paper-Conference.pdf), [TRUST-SQL](https://aclanthology.org/2026.emnlp-main.2560.pdf), and [OmniReasoner](https://aclanthology.org/2026.emnlp-main.2157.pdf). Each online index lists one additional author. If a venue issues a correction, link it in your pull request.
+
+Keep the publication title and the method name distinct. For example, the [ACL Anthology record](https://aclanthology.org/2025.acl-long.1459/) uses *MAPoRL2* in its citation, while the authors call their method *MAPoRL*.
 
 ## Making a pull request
 
