@@ -2,14 +2,18 @@
 import argparse
 import csv
 import re
+import unicodedata
 from collections import defaultdict
 from pathlib import Path
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-TABLE = re.compile(r"<!-- papers: (.+?) -->\n.*?<!-- /papers -->", re.DOTALL)
+TABLE = re.compile(r"<!-- papers: ([^\n]+?) -->\n.*?<!-- /papers -->", re.DOTALL)
 COUNT = re.compile(r"<!-- count -->.*?<!-- /count -->")
+FIELDS = ("key", "section", "title", "authors", "venue", "year", "paper", "alternate",
+          "resource", "resource_url", "note", "publication", "doi", "volume", "number", "pages")
 JOURNALS = {"ACM Computing Surveys", "AI Open", "TMLR"}
+TRACKS = ("Findings", "Survey Track", "Datasets and Benchmarks")
 
 
 def survey(row):
@@ -18,37 +22,55 @@ def survey(row):
 
 def validate(rows):
     seen = defaultdict(set)
+    if not rows:
+        raise ValueError("papers.csv has no records")
+    last_section = None
     for i, row in enumerate(rows, start=2):
         def require(condition, message):
             if not condition:
                 raise ValueError(f"papers.csv line {i} — {message}")
 
-        require(None not in row and None not in row.values(), "wrong column count")
+        require(tuple(row) == FIELDS and None not in row.values(), "check the CSV header and column count")
+        require(all(value == value.strip() for value in row.values()), "leading or trailing whitespace")
         for field in ("key", "title", "section", "authors", "year", "venue", "paper", "note", "publication"):
             require(row[field].strip(), f"missing {field}")
         require(re.fullmatch(r"[a-z0-9]+", row["key"]), "use a lowercase alphanumeric key")
         require(re.fullmatch(r"20\d\d", row["year"]), "expected a four-digit year")
+        if row["section"] != last_section:
+            last_section = row["section"]
+            require(last_section not in seen["section"], "keep a section's entries together")
+            seen["section"].add(last_section)
+        if row["doi"]:
+            require(re.fullmatch(r"10\.\d{4,9}/\S+", row["doi"]), "use a DOI without its URL prefix")
         require(bool(row["resource"]) == bool(row["resource_url"]), "incomplete resource link")
         for field in ("paper", "alternate", "resource_url"):
             url = row[field]
             if url:
                 parts = urlsplit(url)
-                require(parts.scheme == "https" and parts.hostname and not re.search(r"[\s()|]", url),
+                require(parts.scheme == "https" and parts.hostname and parts.username is None
+                        and not re.search(r"[\s()|<>]", url),
                         f"invalid {field} URL")
-        require("arxiv.org" not in urlsplit(row["paper"]).netloc, "use the publication as the primary link")
-        require(survey(row) or row["venue"] not in JOURNALS, "research entries need a conference venue")
+        paper = urlsplit(row["paper"])
+        require(paper.hostname.split(".")[-2:] != ["arxiv", "org"], "use the publication as the primary link")
+        if paper.hostname == "doi.org":
+            require(paper.path[1:].casefold() == row["doi"].casefold(), "DOI and publication URL differ")
+        if not survey(row):
+            require(row["venue"] not in JOURNALS and not row["venue"].endswith((" Findings", " Survey Track")),
+                    "research entries need a conference venue")
         for field in ("key", "title", "paper", "doi"):
             value = row[field].strip().rstrip("/")
             if not value:
                 continue
             if field == "title":
-                value = re.sub(r"[\W_]", "", value.casefold())
+                value = re.sub(r"[\W_]", "", unicodedata.normalize("NFKC", value).casefold())
+            if field == "doi":
+                value = value.casefold()
             require(value not in seen[field], f"duplicate {field}")
             seen[field].add(value)
 
 
 def short_authors(names):
-    family = [n.split()[-1] for n in names.split(" and ")]
+    family = [n.split(",")[0] if "," in n else n.split()[-1] for n in names.split(" and ")]
     return " and ".join(family) if len(family) <= 2 else family[0] + " et al."
 
 
@@ -63,10 +85,9 @@ def table(section, rows):
     for row in rows:
         paper = f"[{cell(row['title'])}]({row['paper']})<br>{cell(short_authors(row['authors']))}"
         venue = f"{row['venue']} {row['year']}"
-        if " Findings " in venue:
-            venue = venue.replace(" Findings ", " ") + " (Findings)"
-        if " Survey Track " in venue:
-            venue = venue.replace(" Survey Track ", " ") + " (Survey Track)"
+        for track in TRACKS:
+            if row["venue"].endswith(" " + track):
+                venue = venue.replace(f" {track} ", " ") + f" ({track})"
         links = []
         if row["alternate"]:
             if row["venue"] == "ICLR":
@@ -83,10 +104,14 @@ def readme(source, rows):
     groups = defaultdict(list)
     for row in rows:
         groups[row["section"]].append(row)
-    if list(groups) != TABLE.findall(source) or len(COUNT.findall(source)) != 1:
+    if (list(groups) != TABLE.findall(source) or len(COUNT.findall(source)) != 1
+            or source.count("<!-- /papers -->") != len(groups)):
         raise ValueError("Check the README count marker and section markers against the CSV in reading order")
+    for section in groups:
+        if f"### {section}\n\n<!-- papers: {section} -->" not in source:
+            raise ValueError(f"Missing or mismatched README heading for {section}")
     surveys = sum(map(survey, rows))
-    summary = f"**{len(rows) - surveys} conference papers · {surveys} surveys**"
+    summary = f"**{len(rows) - surveys} conference papers · {surveys} published surveys**"
     source = COUNT.sub(f"<!-- count -->{summary}<!-- /count -->", source)
     return TABLE.sub(lambda m: table(m[1], groups[m[1]]), source)
 
