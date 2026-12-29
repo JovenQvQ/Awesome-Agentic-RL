@@ -2,7 +2,7 @@
 
 A reading list on **reinforcement learning for language and multimodal agents**. How does an agent learn which action to take next when it can observe the consequences, but the reward may come much later?
 
-Updated 30 December 2026 · <!-- count -->**81 conference papers · 16 surveys**<!-- /count --> · [CSV](papers.csv) · [BibTeX](papers.bib) · [Suggest a paper](https://github.com/Jiangwen-Dong/Awesome-Agentic-RL/issues/new?template=suggest-paper.yml)
+Updated 30 December 2026 · <!-- count -->**147 conference papers · 16 surveys**<!-- /count --> · [CSV](papers.csv) · [BibTeX](papers.bib) · [Suggest a paper](https://github.com/Jiangwen-Dong/Awesome-Agentic-RL/issues/new?template=suggest-paper.yml)
 
 ## Surveys
 
@@ -105,7 +105,7 @@ An action can span several tokens. A subgoal can span several actions. The metho
 | [Agentic Reinforced Policy Optimization](https://proceedings.iclr.cc/paper_files/paper/2026/hash/1c58e53bdf1fb045440256fd567531ae-Abstract-Conference.html)<br>Dong et al. | ICLR 2026 | Branches a trajectory when uncertainty rises after a tool response, then compares how the alternative continuations turn out. | [Code](https://github.com/RUC-NLPIR/ARPO) |
 | [SPARK: Strategic Policy-Aware Exploration via Dynamic Branching for Long-Horizon Agentic Learning](https://aclanthology.org/2026.acl-long.1100/)<br>Wu et al. | ACL 2026 | Uses the policy’s own signals to spend a limited sampling budget on alternative actions at critical decisions. | [Code](https://github.com/jinyangwu/SPARK) |
 | [T²PO: Uncertainty-Guided Exploration Control for Stable Multi-Turn Agentic Reinforcement Learning](https://proceedings.mlr.press/v306/wang26ah.html)<br>Wang et al. | ICML 2026 | Monitors changes in uncertainty to intervene during reasoning and resample turns that yield little new information. | [Code](https://github.com/WillDreamer/T2PO) |
-| [Meta-RL Induces Exploration in Language Agents](https://proceedings.iclr.cc/paper_files/paper/2026/hash/06c6b876c4890d4d57442365d7e6d864-Abstract-Conference.html)<br>Jiang et al. | ICLR 2026 | Optimizes reward across episodes so an agent can explore on early attempts and use feedback from them on later attempts. |  |
+| [Meta-RL Induces Exploration in Language Agents](https://proceedings.iclr.cc/paper_files/paper/2026/hash/06c6b876c4890d4d57442365d7e6d864-Abstract-Conference.html)<br>Jiang et al. | ICLR 2026 | Optimizes reward across episodes so an agent can explore on early attempts and use feedback from them on later attempts. | [Code](https://github.com/mlbio-epfl/LaMer) |
 | [Learn the Ropes, Then Trust the Wins: Self-imitation with Progressive Exploration for Agentic Reinforcement Learning](https://proceedings.iclr.cc/paper_files/paper/2026/hash/6aa4967920e495e90aeeaa3acf18d019-Abstract-Conference.html)<br>Qin et al. | ICLR 2026 | Encourages frequent tool interaction early in training and gradually shifts toward replaying successful behavior from the agent’s own experience. | [Code](https://github.com/TencentYoutuResearch/SPEAR) |
 | [Reinforcement Learning for Self-Improving Agent with Skill Library](https://aclanthology.org/2026.acl-long.69/)<br>Wang et al. | ACL 2026 | Trains on chains of related tasks so that a skill written during one episode can earn credit through its use in later ones. | [Code](https://github.com/amazon-science/SAGE) |
 | [Dynamic Dual-Granularity Skill Bank for Agentic RL](https://aclanthology.org/2026.emnlp-main.491/)<br>Tu et al. | EMNLP 2026 | Compares runs with and without retrieved skills to learn which task plans and step-level corrections are useful. | [Code](https://github.com/TU2021/D2Skill-AgenticRL) |
@@ -171,7 +171,7 @@ A tool call produces new evidence. The agent must decide when to call, what to r
 | --- | --- | --- | --- |
 | [MEM1: Learning to Synergize Memory and Reasoning for Efficient Long-Horizon Agents](https://proceedings.iclr.cc/paper_files/paper/2026/hash/5fc8b3bdfbb9167b5144df5d3fae4616-Abstract-Conference.html)<br>Zhou et al. | ICLR 2026 | Trains an agent to merge new observations into a compact running state, discarding details it no longer needs for the task. | [Code](https://github.com/MIT-MI/MEM1) |
 | [MemAgent: Reshaping Long-Context LLM with Multi-Conv RL-based Memory Agent](https://proceedings.iclr.cc/paper_files/paper/2026/hash/4264ee4376776907c0b87ed70b959585-Abstract-Conference.html)<br>Yu et al. | ICLR 2026 | Reads long documents in chunks and uses RL to learn what to carry forward each time the agent overwrites its memory. | [Code](https://github.com/BytedTsinghua-SIA/MemAgent) |
-| [Look Back to Reason Forward: Revisitable Memory for Long-Context LLM Agents](https://proceedings.iclr.cc/paper_files/paper/2026/hash/7e0dc9ccba0f1333be13a3f9dc2b3138-Abstract-Conference.html)<br>Shi et al. | ICLR 2026 | Lets the agent revisit earlier memory entries and combines feedback on those decisions with reward for the final answer. |  |
+| [Look Back to Reason Forward: Revisitable Memory for Long-Context LLM Agents](https://proceedings.iclr.cc/paper_files/paper/2026/hash/7e0dc9ccba0f1333be13a3f9dc2b3138-Abstract-Conference.html)<br>Shi et al. | ICLR 2026 | Lets the agent revisit earlier memory entries and combines feedback on those decisions with reward for the final answer. | [Code](https://github.com/syr-cn/ReMemR1) |
 | [Memory-R1: Enhancing Large Language Model Agents to Manage and Utilize Memories via Reinforcement Learning](https://aclanthology.org/2026.acl-long.583/)<br>Yan et al. | ACL 2026 | Uses answer quality to train two policies, one that adds, edits, or deletes memories and another that selects evidence to answer questions. |  |
 | [Agentic Memory: Learning Unified Long-Term and Short-Term Memory Management for Large Language Model Agents](https://aclanthology.org/2026.acl-long.981/)<br>Yu et al. | ACL 2026 | Makes short-term and long-term memory operations available to one policy and trains it in stages to decide when to use each. |  |
 | [Memory-T1: Reinforcement Learning for Temporal Reasoning in Multi-session Agents](https://proceedings.iclr.cc/paper_files/paper/2026/hash/6010a57158b77359f5f531d9af69181c-Abstract-Conference.html)<br>Du et al. | ICLR 2026 | Scores the selection of evidence from past conversations on answer accuracy, grounding, and whether the timing of events is consistent. | [Code](https://github.com/Elvin-Yiming-Du/Memory-T1) |
@@ -222,6 +222,172 @@ A tool call produces new evidence. The agent must decide when to call, what to r
 | [Fake It Till You Make It: Training Deep-Search Agents in Synthetic Search Environments](https://aclanthology.org/2026.emnlp-main.928/)<br>Xue et al. | EMNLP 2026 | Constructs tasks and a simulated search engine together so the agent can learn to query and browse entirely within a synthetic web. |  |
 | [Chaining the Evidence: Robust Reinforcement Learning for Deep Search Agents with Citation-Aware Rubric Rewards](https://aclanthology.org/2026.acl-long.950/)<br>Zhang et al. | ACL 2026 | Splits a question into checkable subclaims and rewards the agent for connecting them with citations that support each link. |  |
 | [DEEPRUBRIC: Evidence-Tree Rubric Supervision for Efficient Reinforcement Learning of Deep Research Agents](https://aclanthology.org/2026.emnlp-main.2267/)<br>Zhu et al. | EMNLP 2026 | Builds a tree of evidence before writing a research question, then uses the resulting evaluation criteria to reward the agent’s report. | [Code](https://github.com/ZMingHang/DeepRubric-Code) |
+
+<!-- /papers -->
+
+## 3. Computers, code, and perception
+
+The environment determines what feedback is available. An app can expose a screen, a database can return rows, and a code runner can report a failed test. Some of these observations also supply the training reward.
+
+### Browsers and desktops
+
+<!-- papers: Browsers and desktops -->
+
+| Paper | Venue | Contribution | Resources |
+| --- | --- | --- | --- |
+| [WebShop: Towards Scalable Real-World Web Interaction with Grounded Language Agents](https://proceedings.neurips.cc/paper_files/paper/2022/hash/82ad13ec01f9fe44c01cb91814fd7b8c-Abstract-Conference.html)<br>Yao et al. | NeurIPS 2022 | Trains shopping agents to search, inspect products, and buy an item, with a terminal reward for matching the shopper’s requirements. | [Code](https://github.com/princeton-nlp/WebShop) |
+| [WebRL: Training LLM Web Agents via Self-Evolving Online Curriculum Reinforcement Learning](https://proceedings.iclr.cc/paper_files/paper/2025/hash/c66e1fcc9691aae706250638f36f681b-Abstract-Conference.html)<br>Qi et al. | ICLR 2025 | Generates new browser tasks from failed attempts and uses an outcome reward model to train the agent on the resulting curriculum. | [Code](https://github.com/THUDM/WebRL) |
+| [WebAgent-R1: Training Web Agents via End-to-End Multi-Turn Reinforcement Learning](https://aclanthology.org/2025.emnlp-main.401/)<br>Wei et al. | EMNLP 2025 | Collects browser interactions asynchronously and tests how much an agent can learn from a binary task-success signal on WebArena-Lite. | [Code](https://github.com/weizhepei/WebAgent-R1) |
+| [ComputerRL: Scaling End-to-End Online Reinforcement Learning for Computer Use Agents](https://proceedings.iclr.cc/paper_files/paper/2026/hash/28707388472adc117714e83d44bfaebb-Abstract-Conference.html)<br>Lai et al. | ICLR 2026 | Runs parallel virtual desktops and alternates RL with supervised updates to keep the policy exploring during long training runs. | [Code](https://github.com/THUDM/ComputerRL) |
+| [SEAgent: Self-Evolving Computer Use Agent with Autonomous Learning from Experience](https://proceedings.mlr.press/v306/sun26w.html)<br>Sun et al. | ICML 2026 | Learns unfamiliar software through increasingly difficult tasks generated from exploration, using a world model to assess intermediate states. | [Code](https://github.com/SunzeY/SEAgent) |
+| [HiconAgent: History Context-aware Policy Optimization for GUI Agents](https://doi.org/10.1109/cvpr54509.2026.01217)<br>Zhou et al. | CVPR 2026 | Varies the amount of screen history during training and aligns the policy’s choices with a compressed view that retains earlier actions. | [Open copy](https://arxiv.org/abs/2512.01763) · [Code](https://github.com/iLearn-Lab/CVPR26-HiconAgent) |
+
+<!-- /papers -->
+
+### Mobile interfaces
+
+<!-- papers: Mobile interfaces -->
+
+| Paper | Venue | Contribution | Resources |
+| --- | --- | --- | --- |
+| [DigiRL: Training In-The-Wild Device-Control Agents with Autonomous Reinforcement Learning](https://proceedings.neurips.cc/paper_files/paper/2024/hash/1704ddd0bb89f159dfe609b32c889995-Abstract-Conference.html)<br>Bai et al. | NeurIPS 2024 | Moves from offline experience to live Android interaction, using a vision-language evaluator to judge task completion. | [Code](https://github.com/DigiRL-agent/digirl) |
+| [Digi-Q: Learning VLM Q-Value Functions for Training Device-Control Agents](https://proceedings.iclr.cc/paper_files/paper/2025/hash/519abe71ee55aac4fe821bbd731c6645-Abstract-Conference.html)<br>Bai et al. | ICLR 2025 | Learns action values offline from frozen visual and language features, then extracts a policy for device control. | [Code](https://github.com/DigiRL-agent/digiq) |
+| [DistRL: An Asynchronous Distributed Reinforcement Learning Framework for On-Device Control Agent](https://proceedings.iclr.cc/paper_files/paper/2025/hash/b9e472cd579c83e2f6aa3459f46aac28-Abstract-Conference.html)<br>Wang et al. | ICLR 2025 | Separates mobile data collection from centralized training so several devices can gather experience while the policy updates. | [Code](https://github.com/ai-agents-2030/DistRL-open) |
+| [MobileRL: Online Agentic Reinforcement Learning for Mobile GUI Agents](https://proceedings.iclr.cc/paper_files/paper/2026/hash/3b6aaffec941f98930753fa6d6de7263-Abstract-Conference.html)<br>Xu et al. | ICLR 2026 | Adapts replay and task selection to difficulty and adjusts rewards using the length of the shortest route through an app. | [Code](https://github.com/THUDM/MobileRL) |
+| [Experience-driven Multi-turn Reinforcement Learning for GUI Agents](https://aclanthology.org/2026.acl-long.428/)<br>Lu et al. | ACL 2026 | Reuses recorded expert transitions when the agent’s actions match and repairs mismatches so training can continue from the agent’s own history. | [Code](https://github.com/X-PLUG/MobileAgent/tree/main/UI-S1) |
+| [Android Coach: Improve Online Agentic Training Efficiency with Single State Multiple Actions](https://aclanthology.org/2026.acl-long.613/)<br>Gan et al. | ACL 2026 | Learns a critic to compare several actions from one emulator state, reducing the number of costly device interactions needed for training. | [Code](https://github.com/gguogan/Android_Coach) |
+| [InquireMobile: Teaching VLM-based Mobile Agent to Request Human Assistance via Reinforcement Fine-Tuning](https://aclanthology.org/2026.acl-long.1487/)<br>Ai et al. | ACL 2026 | Trains a mobile agent to request human confirmation at ambiguous steps and evaluates its questions separately from task completion. | [Code](https://github.com/BIT-AQH/InquireMobile) |
+| [GSAR: Goal-State-Anchor Rewards for Mobile GUI Agents with Self-Evolving Data Synthesis](https://aclanthology.org/2026.emnlp-main.2095/)<br>Zhang et al. | EMNLP 2026 | Extracts relevant interface elements from successful end states and uses them as reference points to score subsequent attempts. | [Code](https://github.com/lossooo/GSAR) |
+
+<!-- /papers -->
+
+**Compare the data budget.** Digi-Q learns from recorded experience. DigiRL adds interaction with Android. DistRL changes how devices collect that experience. Compare their access to live devices alongside task success.
+
+### Programming and software engineering
+
+<!-- papers: Programming and software engineering -->
+
+| Paper | Venue | Contribution | Resources |
+| --- | --- | --- | --- |
+| [RLEF: Grounding Code LLMs in Execution Feedback with Reinforcement Learning](https://proceedings.mlr.press/v267/gehring25a.html)<br>Gehring et al. | ICML 2025 | Trains a code generator to inspect test results and revise a program over multiple attempts on competitive programming problems. |  |
+| [Group Verification-based Policy Optimization for Interactive Coding Agents](https://proceedings.iclr.cc/paper_files/paper/2026/hash/4d42cada32bb5119df5e5a2f0704c014-Abstract-Conference.html)<br>Dai et al. | ICLR 2026 | Combines final correctness with checks on intermediate execution failures when assigning credit to the steps of a coding session. | [Code](https://github.com/Celoond/GVPO) |
+| [Co-Evolving LLM Coder and Unit Tester via Reinforcement Learning](https://proceedings.neurips.cc/paper_files/paper/2025/hash/d38653cdaa8e992549e1e9e1621610d7-Abstract-Conference.html)<br>Wang et al. | NeurIPS 2025 | Trains a programmer and a unit-test generator from the outcomes of testing their work against each other, without reference solutions. | [Code](https://github.com/Gen-Verse/CURE) |
+| [Scaling Agentic Verifier for Competitive Coding](https://proceedings.mlr.press/v306/ma26av.html)<br>Ma et al. | ICML 2026 | Trains a verifier to run competing programs and refine test inputs until the programs’ behavior reveals a disagreement. |  |
+| [Kevin: Multi-Turn RL for Generating CUDA Kernels](https://proceedings.iclr.cc/paper_files/paper/2026/hash/86ba836d4c5dd859d795a172911745e2-Abstract-Conference.html)<br>Baronio et al. | ICLR 2026 | Uses correctness and measured speedup to reward repeated revisions of CUDA kernels, comparing sequential improvement with independent attempts. |  |
+| [One Tool Is Enough: Reinforcement Learning of LLM Agents for Repository-Level Code Navigation](https://proceedings.mlr.press/v306/zhang26an.html)<br>Zhang et al. | ICML 2026 | Gives a repository agent one navigation tool, jumping to a symbol’s definition, and trains it to find code that needs editing. | [Code](https://github.com/JesseZZZZZ/RepoNavigator) |
+| [Toward Training Superintelligent Software Agents through Self-Play SWE-RL](https://proceedings.mlr.press/v306/wei26x.html)<br>Wei et al. | ICML 2026 | Trains one model to introduce and repair bugs in sandboxed repositories, using changes to tests to specify each challenge. |  |
+| [ReLook: Vision-Grounded RL with a Multimodal LLM Critic for Agentic Web Coding](https://aclanthology.org/2026.acl-long.1167/)<br>Li et al. | ACL 2026 | Uses a visual critic to guide web code revisions from rendered screenshots and assigns zero reward to pages that fail to render. |  |
+
+<!-- /papers -->
+
+### Data analysis and databases
+
+<!-- papers: Data analysis and databases -->
+
+| Paper | Venue | Contribution | Resources |
+| --- | --- | --- | --- |
+| [ML-Agent: Reinforcing LLM Agents for Autonomous Machine Learning Engineering](https://proceedings.mlr.press/v306/liu26i.html)<br>Liu et al. | ICML 2026 | Converts feedback from machine learning experiments into step rewards so an agent can improve after individual actions. | [Code](https://github.com/MASWorks/ML-Agent) |
+| [SQL-Trail: Multi-Turn Reinforcement Learning with Interleaved Feedback for Text-to-SQL](https://aclanthology.org/2026.acl-long.1677/)<br>Hua et al. | ACL 2026 | Lets an agent execute and revise SQL queries, adjusting the turn budget to question difficulty and rewarding efficient exploration. |  |
+| [TRUST-SQL: Tool-Integrated Multi-Turn Reinforcement Learning for Text-to-SQL over Unknown Schemas](https://aclanthology.org/2026.emnlp-main.2560/)<br>Jian et al. | EMNLP 2026 | Trains an agent to discover an unknown database schema with tools and separates credit for exploration from credit for executing the final query. | [Artifacts](https://huggingface.co/collections/AIJian/trustsql) |
+
+<!-- /papers -->
+
+### Visual actions and embodied control
+
+<!-- papers: Visual actions and embodied control -->
+
+| Paper | Venue | Contribution | Resources |
+| --- | --- | --- | --- |
+| [From Multimodal LLMs to Generalist Embodied Agents: Methods and Lessons](https://doi.org/10.1109/cvpr52734.2025.00995)<br>Szot et al. | CVPR 2025 | Shares an action vocabulary across simulated tasks and tests how online RL and cross-domain experience affect transfer to unfamiliar environments. | [Open copy](https://arxiv.org/abs/2412.08442) |
+| [VAGEN: Reinforcing World Model Reasoning for Multi-Turn VLM Agents](https://proceedings.neurips.cc/paper_files/paper/2025/hash/fc6688d75adde86b9df910769c1d02e3-Abstract-Conference.html)<br>Wang et al. | NeurIPS 2025 | Rewards agents for estimating the current visual state and predicting the next one, then compares representations across tasks. | [Code](https://github.com/mll-lab-nu/VAGEN) |
+| [GTR: Guided Thought Reinforcement Prevents Thought Collapse in RL-Based VLM Agent Training](https://doi.org/10.1109/iccv51701.2025.01752)<br>Wei et al. | ICCV 2025 | Studies why outcome-only training can reduce reasoning diversity and tests an automatic step corrector in card games and ALFWorld. | [Open copy](https://arxiv.org/abs/2503.08525) · [Code](https://github.com/weit123/GTR) |
+| [Training One Model to Master Cross-Level Agentic Actions via Reinforcement Learning](https://doi.org/10.1109/cvpr54509.2026.00075)<br>He et al. | CVPR 2026 | Trains one Minecraft policy to switch between high-level commands and precise low-level actions as the situation changes. | [Open copy](https://arxiv.org/abs/2512.09706) · [Code](https://github.com/CraftJarvis/OpenHA) |
+| [Active Exploring like a Pigeon: Reinforcing Spatial Reasoning via Agentic Vision-Language Models](https://proceedings.mlr.press/v306/deng26x.html)<br>Deng et al. | ICML 2026 | Tracks objects in a changing spatial map and checks intermediate spatial claims with Python to supply more frequent rewards. | [Code](https://github.com/dw-dengwei/active-spatial-reasoning) |
+| [VIKI-R: Coordinating Embodied Multi-Agent Cooperation via Reinforcement Learning](https://proceedings.neurips.cc/paper_files/paper/2025/hash/ab16cc8f472cf94b282dbff7b99f5f8e-Abstract-Datasets_and_Benchmarks_Track.html)<br>Kang et al. | NeurIPS 2025 | Studies how a vision-language policy selects robot teammates, plans joint work, and interprets trajectories under rewards at several levels. | [Code](https://github.com/MARS-EAI/VIKI-R) |
+
+<!-- /papers -->
+
+### Image tools and multimodal search
+
+<!-- papers: Image tools and multimodal search -->
+
+| Paper | Venue | Contribution | Resources |
+| --- | --- | --- | --- |
+| [VTool-R1: VLMs Learn to Think with Images via Reinforcement Learning on Multimodal Tool Use](https://proceedings.iclr.cc/paper_files/paper/2026/hash/7e6f445a74cdb71931aac64f1e3f49c9-Abstract-Conference.html)<br>Wu et al. | ICLR 2026 | Trains a vision-language model to call Python image-editing tools and use the resulting intermediate images in later reasoning. | [Code](https://github.com/VTool-R1/VTool-R1) |
+| [AdaReasoner: Dynamic Tool Orchestration for Iterative Visual Reasoning](https://proceedings.iclr.cc/paper_files/paper/2026/hash/e6f8759254d86ea9c197d30b92b313ca-Abstract-Conference.html)<br>Song et al. | ICLR 2026 | Optimizes full sequences of visual tool calls so the agent can change tools in response to intermediate results. | [Code](https://github.com/ssmisya/AdaReasoner) |
+| [SpaceTools: Tool-Augmented Spatial Reasoning via Double Interactive RL](https://doi.org/10.1109/cvpr54509.2026.03461)<br>Chen et al. | CVPR 2026 | Combines single-tool and multi-tool demonstrations before training a model to coordinate depth, segmentation, and pose tools through interaction. | [Open copy](https://arxiv.org/abs/2512.04069) · [Code](https://github.com/spacetools/SpaceTools) |
+| [CodeDance: A Dynamic Tool-integrated MLLM for Executable Visual Reasoning](https://doi.org/10.1109/cvpr54509.2026.01790)<br>Song et al. | CVPR 2026 | Rewards a model for composing executable visual programs that draw or measure evidence while controlling unnecessary tool use. | [Open copy](https://arxiv.org/abs/2512.17312) · [Code](https://github.com/CodeDance-VL/CodeDance) |
+| [RSAgent: Learning to Reason and Act via Multi-Turn Tool Invocations for Text-Guided Segmentation](https://proceedings.mlr.press/v306/he26av.html)<br>He et al. | ICML 2026 | Trains an agent to query visual tools repeatedly, using previous observations to relocate objects and refine segmentation masks. |  |
+| [VRAG-RL: Empower Vision-Perception-Based RAG for Visually Rich Information Understanding via Iterative Reasoning with Reinforcement Learning](https://proceedings.neurips.cc/paper_files/paper/2025/hash/529b876b5d87f997e98ed925a3ce9f01-Abstract-Conference.html)<br>Wang et al. | NeurIPS 2025 | Trains a retrieval agent to crop and rescale visually rich documents so it can inspect evidence at several resolutions. | [Code](https://github.com/Alibaba-NLP/VRAG) |
+| [MMSearch-R1: Incentivizing LMMs to Search](https://aclanthology.org/2026.acl-long.114/)<br>Wu et al. | ACL 2026 | Combines answer reward with a search penalty so a multimodal model learns when to ask an image or text search engine for help. | [Code](https://github.com/EvolvingLMMs-Lab/multimodal-search-r1) |
+| [MM-DeepResearch: A Simple and Effective Multimodal Agentic Search Baseline](https://proceedings.mlr.press/v306/yao26q.html)<br>Yao et al. | ICML 2026 | Combines traces from specialized search agents and trains on an offline engine that supports multiple kinds of multimodal queries. | [Code](https://github.com/HJYao00/MM-DeepResearch) |
+
+<!-- /papers -->
+
+### Video and audio
+
+<!-- papers: Video and audio -->
+
+| Paper | Venue | Contribution | Resources |
+| --- | --- | --- | --- |
+| [FrameThinker: Learning to Think with Long Videos via Multi-Turn Frame Spotlighting](https://proceedings.iclr.cc/paper_files/paper/2026/hash/79ba1b827d3fc58e129d1cbfc8ff69f2-Abstract-Conference.html)<br>He et al. | ICLR 2026 | Teaches frame-selection actions with demonstrations and then uses rewards to learn which moments of a long video merit closer inspection. | [Code](https://github.com/lcqysl/FrameThinker) |
+| [PyVision-RL: Forging Open Agentic Vision Models via RL](https://proceedings.mlr.press/v306/zhao26ab.html)<br>Zhao et al. | ICML 2026 | Rewards repeated use of visual tools and lets a video agent construct its context by requesting relevant frames as needed. | [Code](https://github.com/agents-x-project/PyVision-RL) |
+| [VideoSearcher: Empowering Video Deep Research with Multi-Tool Agentic Reasoning via Reinforcement Learning](https://aclanthology.org/2026.emnlp-main.1373/)<br>Gao et al. | EMNLP 2026 | Trains the agent’s tool choices and answer accuracy with separate learning signals for questions that require investigating a video. | [Code](https://github.com/Stephen-gzk/VideoSearcher) |
+| [OmniReasoner: Thinking with Long Audio-Video via Native Tool Use](https://aclanthology.org/2026.emnlp-main.2157/)<br>Chen et al. | EMNLP 2026 | Learns whether and where to zoom from a sparse audiovisual preview into a denser clip before answering. | [Code](https://github.com/RockyChen0205/OmniReasoner) |
+| [AuTAgent: A Reinforcement Learning Framework for Tool-Augmented Audio Reasoning](https://proceedings.mlr.press/v306/tong26l.html)<br>Tong et al. | ICML 2026 | Rewards an audio agent for invoking external tools when they improve on what the model could do unaided. | [Project](https://tongsiqian.github.io/AuTAgent) |
+
+<!-- /papers -->
+
+## 4. Learning with people and other agents
+
+A partner’s reply changes what an agent can observe. Check who supplies that reply, who receives the reward, and whether the partner’s policy also changes during training.
+
+### Dialogue and user assistance
+
+<!-- papers: Dialogue and user assistance -->
+
+| Paper | Venue | Contribution | Resources |
+| --- | --- | --- | --- |
+| [Multi-turn Reinforcement Learning with Preference Human Feedback](https://proceedings.neurips.cc/paper_files/paper/2024/hash/d77a7b289361abff82bdd2fb537ae152-Abstract-Conference.html)<br>Shani et al. | NeurIPS 2024 | Learns from comparisons between complete conversations and tests whether a teacher can guide a student over several turns. | [Data](https://github.com/google-research-datasets/Education-Dialogue-Dataset) |
+| [Regressing the Relative Future: Efficient Policy Optimization for Multi-turn RLHF](https://proceedings.iclr.cc/paper_files/paper/2025/hash/186094ef879dcbd5ef6879782916c309-Abstract-Conference.html)<br>Gao et al. | ICLR 2025 | Estimates the future value of a reply using conversations generated by the current policy, accounting for how earlier replies change later turns. | [Code](https://github.com/ZhaolinGao/REFUEL) |
+| [AGILE: A Novel Reinforcement Learning Framework of LLM Agents](https://proceedings.neurips.cc/paper_files/paper/2024/hash/097c514162ea7126d40671d23e12f51b-Abstract-Conference.html)<br>Feng et al. | NeurIPS 2024 | Trains a question-answering agent to choose among consulting an expert, using tools, accessing memory, and answering the user. | [Code](https://github.com/bytarnish/AGILE) |
+| [InfoPO: Information-Driven Policy Optimization for User-Centric Agents](https://proceedings.mlr.press/v306/kong26g.html)<br>Kong et al. | ICML 2026 | Credits a turn by measuring how the next action distribution changes when the user’s feedback is visible versus when it is hidden. | [Code](https://github.com/kfq20/InfoPO) |
+| [Clarify or Answer: Reinforcement Learning for Agentic VQA with Context Under-specification](https://proceedings.colm.cc/paper_files/paper/2026/hash/a7e1d8520b66bc42b387626fb812f11e-Abstract-Conference.html)<br>Cao et al. | COLM 2026 | Learns which clarification questions resolve ambiguity in a visual question and evaluates when the model can answer directly. | [Code](https://github.com/zwverse/clarify-or-answer) |
+| [Reinforcing Real-world Service Agents: Balancing Utility and Cost in Task-oriented Dialogue](https://proceedings.mlr.press/v306/gao26aj.html)<br>Gao et al. | ICML 2026 | Trains a service agent with simulated customers and adjusts the reward to balance user satisfaction with interaction costs. | [Code](https://github.com/NingGao-Ai/InteractCS-RL) |
+| [Adaptive Collaboration with Humans: Metacognitive Policy Optimization for Multi-Agent LLMs with Continual Learning](https://proceedings.iclr.cc/paper_files/paper/2026/hash/688964ef60e83fb3c3efebdffe2f06f7-Abstract-Conference.html)<br>Yang et al. | ICLR 2026 | Learns when to defer to a human expert under a cost constraint and uses expert feedback to improve future independent decisions. | [Code](https://github.com/USC-Melady/HILA) |
+| [UCO: A Multi-Turn Interactive Reinforcement Learning Method for Adaptive Teaching with Large Language Models](https://aclanthology.org/2026.emnlp-main.222/)<br>Wei et al. | EMNLP 2026 | Rewards a tutoring agent for evidence of student progress and for giving help suited to the student’s current level of understanding. | [Code](https://github.com/ECNU-RAIL/UCO-EMNLP2026) |
+| [Doctor-R1: Mastering Clinical Inquiry with Experiential Agentic Reinforcement Learning](https://proceedings.iclr.cc/paper_files/paper/2026/hash/f9c2ab8d429044e0c35bcece2ff6d123-Abstract-Conference.html)<br>Lai et al. | ICLR 2026 | Separates rewards for choosing useful follow-up questions and for reaching a clinical decision in simulated consultations. | [Code](https://github.com/thu-unicorn/Doctor-R1) |
+| [Language Agents for Hypothesis-driven Clinical Decision Making with Reinforcement Learning](https://proceedings.iclr.cc/paper_files/paper/2026/hash/fcedb4cd8eea1ac0f139228376e4348d-Abstract-Conference.html)<br>Bani-Harouni et al. | ICLR 2026 | Trains a simulated diagnostic agent to generate hypotheses, estimate uncertainty, and decide which test to request next. | [Code](https://github.com/dharouni/LA-CDM) |
+
+<!-- /papers -->
+
+### Cooperative agents
+
+<!-- papers: Cooperative agents -->
+
+| Paper | Venue | Contribution | Resources |
+| --- | --- | --- | --- |
+| [MAPoRL2: Multi-Agent Post-Co-Training for Collaborative Large Language Models with Reinforcement Learning](https://aclanthology.org/2025.acl-long.1459/)<br>Park et al. | ACL 2025 | Trains participants in a discussion using a verifier’s final score and extra rewards for correcting mistakes and persuading teammates. | [Code](https://github.com/chanwoo-park-official/MAPoRL) |
+| [AgentPO: Enhancing Multi-Agent Collaboration via Reinforcement Learning](https://proceedings.iclr.cc/paper_files/paper/2026/hash/e79a54e19892f7a0b21aa5af3f52b882-Abstract-Conference.html)<br>sun et al. | ICLR 2026 | Keeps the team structure fixed and trains a collaborator to improve how it interacts with the actor on math problems. | [Code](https://github.com/sunlin-ai/agentpo) |
+| [Stronger-MAS: Multi-Agent Reinforcement Learning for Collaborative LLMs](https://proceedings.iclr.cc/paper_files/paper/2026/hash/f3da4165893c2465fd7e8df453c41ffa-Abstract-Conference.html)<br>Zhao et al. | ICLR 2026 | Groups decisions by both role and turn when comparing rewards, accounting for the different information each team member receives. | [Code](https://github.com/pettingllms-ai/PettingLLMs) |
+| [CoMAS: Co-Evolving Multi-Agent Systems via Interaction Rewards](https://proceedings.iclr.cc/paper_files/paper/2026/hash/372593bd318ad8b34b3a8da77e20272b-Abstract-Conference.html)<br>Xue et al. | ICLR 2026 | Uses a language model to judge interactions during discussion and turns those judgments into rewards for updating each participant. | [Code](https://github.com/xxyQwQ/CoMAS) |
+| [Learning Decentralized LLM Collaboration with Multi-Agent Actor Critic](https://proceedings.mlr.press/v306/liu26k.html)<br>Liu et al. | ICML 2026 | Compares shared and local critics with Monte Carlo updates, finding that a shared critic helps most on long tasks with sparse rewards. | [Code](https://github.com/OpenMLRL/CoMLRL) |
+| [Improving Retrieval-Augmented Generation through Multi-Agent Reinforcement Learning](https://proceedings.neurips.cc/paper_files/paper/2025/hash/af88968c84990a352cedf922b635b140-Abstract-Conference.html)<br>Chen et al. | NeurIPS 2025 | Treats retrieval and generation components as cooperating policies and updates them toward the same final answer score. | [Code](https://github.com/chenyiqun/MMOA-RAG) |
+| [DECOR: Learning to Decompose and Collaborate in Deep Search via Multi-Agent Reinforcement Learning](https://proceedings.mlr.press/v306/chen26gp.html)<br>Chen et al. | ICML 2026 | Trains a search planner, a memory filter, and an answer writer using feedback on each role alongside the quality of the team’s answer. |  |
+
+<!-- /papers -->
+
+### Strategic interaction and self-play
+
+<!-- papers: Strategic interaction and self-play -->
+
+| Paper | Venue | Contribution | Resources |
+| --- | --- | --- | --- |
+| [Language Agents with Reinforcement Learning for Strategic Play in the Werewolf Game](https://proceedings.mlr.press/v235/xu24ad.html)<br>Xu et al. | ICML 2024 | Uses a language model to propose possible statements and moves in Werewolf and an RL policy to select among them. |  |
+| [SPIRAL: Self-Play on Zero-Sum Games Incentivizes Reasoning via Multi-Agent Multi-Turn Reinforcement Learning](https://proceedings.iclr.cc/paper_files/paper/2026/hash/3ba7c8c36b71b2fc31fae3361aefefbf-Abstract-Conference.html)<br>Liu et al. | ICLR 2026 | Trains against improving opponents in zero-sum games and estimates advantages separately for players in different roles. | [Code](https://github.com/spiral-rl/spiral) |
+| [MARSHAL: Incentivizing Multi-Agent Reasoning via Self-Play with Strategic LLMs](https://proceedings.iclr.cc/paper_files/paper/2026/hash/0b1b52b624ce69e0241eac91f8df0bce-Abstract-Conference.html)<br>Yuan et al. | ICLR 2026 | Assigns credit by turn and normalizes it separately for each player during self-play in cooperative and competitive games. | [Code](https://github.com/thu-nics/MARSHAL) |
+| [Opponent Shaping in LLM Agents](https://proceedings.iclr.cc/paper_files/paper/2026/hash/0f705a932553c08ebf0d1bc520b7cbc6-Abstract-Conference.html)<br>Segura et al. | ICLR 2026 | Tests whether a policy can influence how its partners learn across repeated games, including coordination problems and social dilemmas. | [Code](https://github.com/martaemili/shape-llm) |
+| [Strat-Reasoner: Reinforcing Strategic Reasoning of LLMs in Multi-Agent Games](https://proceedings.mlr.press/v306/he26u.html)<br>He et al. | ICML 2026 | Incorporates predictions about other players’ reasoning and compares intermediate reasoning across players to supply an additional training signal. | [Code](https://github.com/ydhe1012/Strat-Reasoner) |
 
 <!-- /papers -->
 
