@@ -40,7 +40,7 @@ class ValidationTests(unittest.TestCase):
                 build.validate([paper(doi="10.1234/ABC"), dict(other, **changes)])
 
     def test_journals_and_findings_require_survey_section(self):
-        for venue in ("IEEE TNNLS", "ACL Findings", "IJCAI Survey Track"):
+        for venue in (*build.JOURNALS, "ACL Findings", "IJCAI Survey Track"):
             with self.subTest(venue=venue):
                 build.validate([paper(section="Surveys on agent training", venue=venue)])
                 with self.assertRaisesRegex(ValueError, "conference venue"):
@@ -82,6 +82,25 @@ class RenderingTests(unittest.TestCase):
         self.assertEqual(build.venue_label(paper(venue="ACL Findings")), "ACL 2025 (Findings)")
         row = paper(alternate="https://arxiv.org/abs/2501.00001")
         self.assertIn("[Author version]", build.table(row["section"], [row]))
+
+    def test_journal_article_numbers_are_not_pages(self):
+        row = paper(section="Surveys on multi-agent learning", venue="JAAMAS", pages="Article 4")
+        build.validate([row])
+        entry = build.bibtex(row)
+        self.assertIn("note = {Article 4}", entry)
+        self.assertNotIn("pages =", entry)
+        for changes in ({"pages": "Article x"}, {"venue": "ICML"}):
+            with self.assertRaisesRegex(ValueError, "article number"):
+                build.validate([dict(row, **changes)])
+
+    def test_year_links_and_conference_series(self):
+        rows = [paper(venue="AISTATS"), paper(venue="IJCAI", key="lee2019search", year="2019"),
+                paper(venue="IJCAI", key="lee2026search", year="2026")]
+        bib, citations = build.bibliography(rows)
+        self.assertEqual(bib.count("series = {Proceedings of Machine Learning Research}"), 1)
+        index = build.venue_index(rows, citations)
+        self.assertIn("| IJCAI | 2 | [2026 (1)](#ijcai-2026) · [2019 (1)](#ijcai-2019) |", index)
+        self.assertIn("[2025 (1)](#aistats-2025)", index)
 
     def test_navigation(self):
         content = "## Browse by topic\n\n[Help](#tools-and-help)\n\n### Tools, and help\n"

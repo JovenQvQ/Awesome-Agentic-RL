@@ -12,6 +12,8 @@ A research paper should let a reader answer three questions.
 
 Distinguish training from evaluation. A policy trained on single decisions can qualify when the paper tests it in a feedback loop. In that case, say where the loop occurs. A model that only predicts a plan or scores a static tool call needs evidence of interactive use to qualify.
 
+For multi-agent papers, specify who learns and who stays fixed. A trained router, a team sharing one model, and a group of independently updated agents involve different learning problems. Identify who sees each observation and how a team outcome reaches individual decisions. The [MARL foundations](README.md#6-multi-agent-rl-foundations) section also covers selected non-language studies that isolate a coordination problem relevant to agent teams.
+
 Use the archival record of a leading conference. Look in the [ACL Anthology](https://aclanthology.org/), [PMLR](https://proceedings.mlr.press/), [ICLR](https://proceedings.iclr.cc/), [NeurIPS](https://proceedings.neurips.cc/), or [COLM](https://proceedings.colm.cc/) proceedings, or use the publisher's DOI. For ICLR years before the proceedings archive, link the published OpenReview record and include the conference page.
 
 Exclude workshops, extended abstracts, preprint-only papers, submissions, and acceptance announcements. Check for earlier entries under a different title. Use the conference year and the published paper’s author order. When an index disagrees with the proceedings, check the PDF byline and any official corrections. Use the journal issue year for surveys, or the online publication year if there is no issue yet.
@@ -28,7 +30,7 @@ Keep the publication title and the method name distinct. For example, the [ACL A
 
 1. Add one row to [papers.csv](papers.csv) in the most specific section. Reuse the section name of a nearby entry. Place each paper once, in reading order.
 2. Copy the full author list in publication order, separating names with ` and `. For a multiword family name, use BibTeX’s `Family Name, Given Name` form and quote the whole CSV field. Use a unique citation key such as `zhou2024archer`. Keep existing keys stable.
-3. Link the official record and include a DOI when available. An optional second link can point to an author version or the official conference page. Check for changes in title and byline. Only link resources released or endorsed by the authors. When a repository contains just a demo, inference scripts, or evaluation code, label it accordingly. Leave unverified fields empty.
+3. Link the official record and include a DOI when available. If a journal uses an article number in place of a page range, enter it as `Article 4` in `pages`. The build preserves it in the BibTeX note. An optional second link can point to an author version or the official conference page. Check for changes in title and byline. Only link resources released or endorsed by the authors. When a repository contains just a demo, inference scripts, or evaluation code, label it accordingly. Leave unverified fields empty.
 4. Write a short original note about what the agent learns or what the study tests. Name a task, signal, or comparison that distinguishes it from nearby work. Include the method name when it differs from the paper title.
 5. Regenerate the files, run the checks below, and verify the external links. Include [papers.csv](papers.csv), [README.md](README.md), [VENUES.md](VENUES.md), and [papers.bib](papers.bib) in the pull request when they change.
 

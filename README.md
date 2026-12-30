@@ -1,21 +1,22 @@
 # Awesome Agentic RL
 
-A curated guide to **agentic reinforcement learning (RL)** for language and multimodal agents. How does an agent learn when to search again, revise a program, ask for clarification, or stop if the reward comes many turns later?
+A curated guide to **agentic reinforcement learning (RL)** for language and multimodal agents, including **multi-agent reinforcement learning (MARL)**. How does an agent learn when to search again, revise a program, or ask a teammate for help if the reward comes many turns later?
 
-Updated 30 December 2026 · <!-- count -->**228 conference papers · 20 published surveys**<!-- /count --> · [CSV](papers.csv) · [BibTeX](papers.bib) · [Suggest a paper](https://github.com/JovenQvQ/Awesome-Agentic-RL/issues/new?template=suggest-paper.yml)
+Updated 30 December 2026 · <!-- count -->**279 conference papers · 26 published surveys**<!-- /count --> · [CSV](papers.csv) · [BibTeX](papers.bib) · [Suggest a paper](https://github.com/JovenQvQ/Awesome-Agentic-RL/issues/new?template=suggest-paper.yml)
 
 ## Browse by topic
 
-[First reading path](#a-first-reading-path) · [Compare training signals](#compare-training-signals) · [verl-agent papers](#verl-agent-reading-path) · [Browse by venue and year](VENUES.md) · [Selection criteria](#selection-criteria) · [Contributing](#contributing)
+[First reading path](#a-first-reading-path) · **[Multi-agent RL reading path](#multi-agent-rl-reading-path)** · [Compare training signals](#compare-training-signals) · [verl-agent papers](#verl-agent-reading-path) · [Browse by venue and year](VENUES.md) · [Selection criteria](#selection-criteria) · [Contributing](#contributing)
 
 | Area | Topics |
 | --- | --- |
-| [Surveys](#surveys) | [Training](#surveys-on-agent-training) · [Components and tasks](#surveys-by-component-and-task) |
+| [Surveys](#surveys) | [Training](#surveys-on-agent-training) · [Multi-agent learning](#surveys-on-multi-agent-learning) · [Components and tasks](#surveys-by-component-and-task) |
 | [1. Learning from interaction](#1-learning-from-interaction) | [Policies and values](#policies-and-value-functions) · [Reflection and preferences](#reflection-and-preference-learning) · [Credit across turns](#credit-across-turns) · [Rewards](#reward-design) · [Exploration and skills](#exploration-and-skill-reuse) · [Cost and stability](#training-cost-and-stability) |
 | [2. Tools, memory, and search](#2-tools-memory-and-search) | [Tool use](#tool-selection-and-execution) · [Code interpreters](#reasoning-with-code-interpreters) · [Memory](#memory-and-context-management) · [Retrieval](#search-and-retrieval) · [Graphs and fact-checking](#graph-retrieval-and-fact-checking) · [Web research](#web-and-literature-research) |
 | [3. Computers, code, and perception](#3-computers-code-and-perception) | [Browsers and desktops](#browsers-and-desktops) · [Mobile](#mobile-interfaces) · [Programming](#programming-and-software-engineering) · [Proof assistants](#interactive-theorem-proving) · [Data and SQL](#data-analysis-and-databases) · [Embodied control](#visual-actions-and-embodied-control) · [Image tools](#image-tools-and-multimodal-search) · [Video and audio](#video-and-audio) |
-| [4. People and other agents](#4-learning-with-people-and-other-agents) | [Dialogue](#dialogue-and-user-assistance) · [Clarification and help](#clarification-and-expert-help) · [Cooperation](#cooperative-agents) · [Strategy and self-play](#strategic-interaction-and-self-play) |
+| [4. People and other agents](#4-learning-with-people-and-other-agents) | [Dialogue](#dialogue-and-user-assistance) · [Clarification and help](#clarification-and-expert-help) · [Cooperation](#cooperative-agents) · [Team credit](#team-training-and-credit-assignment) · [Routing](#routing-and-communication) · [Debate](#debate-and-verification) · [Teams using tools](#teams-using-tools) · [Strategy and self-play](#strategic-interaction-and-self-play) |
 | [5. Environments and evaluation](#5-training-environments-and-evaluation) | [Frameworks](#environments-and-training-frameworks) · [Task generation](#generating-tasks-and-environments) · [Failures and transfer](#training-failures-and-transfer) · [Reliability](#reliability-and-reward-hacking) |
+| [6. Multi-agent RL foundations](#6-multi-agent-rl-foundations) | [Policy updates and team credit](#policy-updates-and-team-credit) · [Roles and communication](#roles-and-communication) · [Unfamiliar partners](#coordination-with-unfamiliar-partners) · [Environments](#multi-agent-environments) |
 
 ## A first reading path
 
@@ -26,6 +27,19 @@ For an overview, start with [The Landscape of Agentic Reinforcement Learning for
 3. **Which tokens should the model learn from?** [Search-R1](https://proceedings.colm.cc/paper_files/paper/2025/hash/1377f76686d56439a2bd7a91859972f5-Abstract-Conference.html) lets the model read retrieved passages while excluding those passages from the policy loss.
 4. **Which step made a difference?** [GiGPO](https://proceedings.neurips.cc/paper_files/paper/2025/hash/420c9f777c0b4f78d515e53cf74d58b2-Abstract-Conference.html) compares actions taken from the same state across different attempts.
 5. **Is the policy using what it sees?** [RAGEN-2](https://proceedings.mlr.press/v306/wang26bn.html) shows why varied reasoning on one input can hide a failure to adapt across inputs.
+
+## Multi-agent RL reading path
+
+Start with [Gronauer and Diepold](https://doi.org/10.1007/s10462-021-09996-w) for the main training setups or [Yang et al.](https://doi.org/10.1016/j.aiopen.2026.09.001) for LLM teams. Each pair below tackles the same research question in two settings. The last column suggests a comparison to try.
+
+| Research question | Foundational paper | Language agents | What to test |
+| --- | --- | --- | --- |
+| Who deserves credit for a team win? | [COMA](https://cdn.aaai.org/ojs/11794/11794-13-15322-1-2-20201228.pdf) varies one action while holding teammates’ choices fixed. | [LangMARL](https://aclanthology.org/2026.emnlp-main.1837/) assigns feedback in words to each agent. | Replace one agent’s action, replay the rest of the task, and check whether the feedback predicts the change in outcome. |
+| Who needs to hear a message? | [TarMAC](https://proceedings.mlr.press/v97/das19a.html) learns whom to address. | [Agent Q-Mix](https://proceedings.colm.cc/paper_files/paper/2026/hash/6b7eb3627ebe478f4d5233aaff46d480-Abstract-Conference.html) learns a communication graph each round. | Compare targeted messages with broadcasting under the same token budget. |
+| What keeps joint training stable? | [HAPPO](https://openreview.net/forum?id=EcGGFkNTxdJ) updates agents in sequence. | [TeamTR](https://proceedings.mlr.press/v306/xie26o.html) evaluates each change with the team as updated so far. | Change the update order and track team success after each role learns. |
+| Can a policy adapt to an unfamiliar partner? | [Fictitious Co-Play](https://proceedings.neurips.cc/paper_files/paper/2021/hash/797134c3e42371bb4979a462eb2f042a-Abstract.html) trains with partners at different stages of learning. | [One Frozen Simulator Is Not Enough](https://aclanthology.org/2026.emnlp-main.790/) studies overfitting to a simulated user. | Hold out partners as well as tasks and report the drop in success for each. |
+
+For more depth, browse [multi-agent surveys](#surveys-on-multi-agent-learning), [LLM team training](#cooperative-agents), [strategic play](#strategic-interaction-and-self-play), or [MARL foundations](#6-multi-agent-rl-foundations).
 
 ## Compare training signals
 
@@ -45,13 +59,15 @@ What the agent sees can differ from what earns it a reward. In RLEF, a programme
 
 An agent takes an action, observes what changed, and can use that information in a later decision. The papers below train a policy or value function with rewards or preferences, or directly evaluate agents trained this way. We include offline RL and studies that train on individual decisions and test the resulting policy in multi-turn tasks.
 
-Research papers come from the published proceedings of AAAI, AAMAS, ACL, COLM, CVPR, EACL, EMNLP, ICCV, ICLR, ICML, KDD, NAACL, NeurIPS, SIGIR, and WWW. We label the KDD Applied Data Science and NeurIPS Datasets and Benchmarks tracks. Surveys also include peer-reviewed journal articles, conference survey tracks, and Findings papers. We exclude preprint-only work, workshops, extended abstracts, and acceptance announcements.
+For multi-agent systems, we distinguish a learned controller directing fixed workers from several policies learning together. The [foundations section](#6-multi-agent-rl-foundations) includes selected non-language experiments that isolate problems such as team credit, communication, and coordination with unfamiliar partners.
+
+Research papers come from the published proceedings of AAAI, AAMAS, ACL, AISTATS, COLM, CVPR, EACL, EMNLP, ICCV, ICLR, ICML, IJCAI, KDD, NAACL, NeurIPS, SIGIR, and WWW. We label the KDD Applied Data Science and NeurIPS Datasets and Benchmarks tracks. Surveys also include peer-reviewed journal articles, conference survey tracks, and Findings papers. We exclude preprint-only work, workshops, extended abstracts, and acceptance announcements.
 
 Each title links to the publication record. An **Author version** may differ in title or author list. The [BibTeX file](papers.bib) cites the published version. **Code** can cover part of the system. We label demos, reproductions, follow-up projects, and releases limited to inference or evaluation separately.
 
 ## Surveys
 
-The first group covers how agents learn. The second includes broader surveys for readers studying a particular decision, such as which tool to invoke or what to keep in memory.
+Choose a survey on training an agent, learning with other agents, or a specific decision such as which tool to invoke or what to keep in memory.
 
 ### Surveys on agent training
 
@@ -67,7 +83,22 @@ The first group covers how agents learn. The second includes broader surveys for
 | [Grounding Open-Domain Knowledge from LLMs to Real-World Reinforcement Learning Tasks: A Survey](https://ijcai.org/proceedings/2025/1198)<br>Yin et al. | IJCAI 2025 (Survey Track) | Compares ways to give an RL agent useful knowledge about its environment, from prompting a language model to adapting it with task experience. |  |
 | [A Survey on the Feedback Mechanism of LLM-based AI Agents](https://ijcai.org/proceedings/2025/1175)<br>Liu et al. | IJCAI 2025 (Survey Track) | Compares feedback an agent generates itself with signals from its environment, other agents, and people. | [List](https://github.com/kevinson7515/Agents-Feedback-Mechanisms) |
 | [Beyond Scaling: A Survey of Data-Efficient Learning for LLM Agents](https://ijcai.org/proceedings/2026/893)<br>Wang et al. | IJCAI 2026 (Survey Track) | Organizes ways to learn from fewer real interactions, including augmenting experience, changing the agent’s structure, and reusing prior knowledge. |  |
+
+<!-- /papers -->
+
+### Surveys on multi-agent learning
+
+<!-- papers: Surveys on multi-agent learning -->
+
+| Paper | Venue | What the survey covers | Resources |
+| --- | --- | --- | --- |
+| [Multi-agent deep reinforcement learning: a survey](https://doi.org/10.1007/s10462-021-09996-w)<br>Gronauer and Diepold | Artificial Intelligence Review 2022 | Compares ways of training multiple agents and the behaviors that emerge when their goals coincide, conflict, or partly overlap. |  |
+| [A survey of multi-agent deep reinforcement learning with communication](https://doi.org/10.1007/s10458-023-09633-6)<br>Zhu et al. | JAAMAS 2024 | Organizes communication methods along nine dimensions, including who receives a message and what limits the channel imposes. |  |
+| [Social Learning through Interactions with Other Agents: A Survey](https://ijcai.org/proceedings/2024/892)<br>Hillier et al. | IJCAI 2024 (Survey Track) | Connects imitation, feedback, and learning through conversation in embodied agents. |  |
+| [Large Language Model Based Multi-agents: A Survey of Progress and Challenges](https://ijcai.org/proceedings/2024/890)<br>Guo et al. | IJCAI 2024 (Survey Track) | Maps the broader LLM team literature by environment, agent profiles, communication, and skill acquisition. |  |
 | [Toward evolutionary intelligence: A survey of LLM-based agentic systems with multi-agent reinforcement learning](https://doi.org/10.1016/j.aiopen.2026.09.001)<br>Yang et al. | AI Open 2026 | Traces how language models and RL work together in teams, from specifying rewards to jointly adapting the policies of multiple agents. | [List](https://github.com/USC-Melady/LLM-based-Multi-agent-Systems-Learning-Paradigms-Review) |
+| [A systematic survey on large-scale multi-agent reinforcement learning: Abstraction, decomposition, and evolution](https://doi.org/10.1016/j.swevo.2026.102529)<br>Zhang et al. | Swarm and Evolutionary Computation 2026 | Groups approaches to large teams by what they simplify, how they split the task, and how populations evolve. |  |
+| [From individual decisions to team emergence: a survey on explainable cooperative multi-agent reinforcement learning](https://doi.org/10.1007/s10462-026-11598-3)<br>Sheng et al. | Artificial Intelligence Review 2026 | Examines how explanations of individual choices relate to collective behavior in cooperative teams. |  |
 
 <!-- /papers -->
 
@@ -152,16 +183,16 @@ An action can span several tokens. A subgoal can span several actions. The metho
 
 ### verl-agent reading path
 
-The [verl-agent project](https://github.com/langfengQ/verl-agent#awesome-work-powered-by-verl-agent--gigpo) brings together several ways to learn from long interactions. Start with the three papers above on credit across turns. Then pick a training problem.
+The [verl-agent project](https://github.com/langfengQ/verl-agent#awesome-work-powered-by-verl-agent--gigpo) brings together several ways to learn from long interactions. Start with the three approaches to credit assignment in the first row, then pick a training problem.
 
 | Research question | What to compare |
 | --- | --- |
-| How do you compare actions when a screen appears twice? | [GiGPO](#credit-across-turns) groups actions by state. [HGPO](https://github.com/langfengQ/verl-agent/tree/master/recipe/hgpo) accounts for history. [GraphGPO](https://github.com/langfengQ/verl-agent/tree/master/recipe/GraphGPO) joins paths into a graph. |
-| What can an agent learn before it gets a reward? | [Early Experience](#exploration-and-skill-reuse) uses the states reached by the agent. SPEAR gradually shifts from exploration to replaying successful attempts. |
-| Can intermediate feedback improve recovery? | [RLVMR](#reward-design) checks reasoning steps. [UI-S1](#mobile-interfaces), published as *Experience-driven Multi-turn Reinforcement Learning for GUI Agents*, repairs mismatches with recorded actions. |
-| What if the history gets too long? | [AgentOCR](#memory-and-context-management) learns how much to compress a visual record. Compare Agent-Omit, which learns which parts to drop. |
+| How can we compare actions when a state recurs? | [GiGPO](https://proceedings.neurips.cc/paper_files/paper/2025/hash/420c9f777c0b4f78d515e53cf74d58b2-Abstract-Conference.html) groups actions by state. [HGPO](https://proceedings.iclr.cc/paper_files/paper/2026/hash/2e7eb932f93d5db3b61c7a001e72fd0f-Abstract-Conference.html) accounts for history. [GraphGPO](https://proceedings.mlr.press/v306/cheng26e.html) joins paths into a graph. |
+| When should an agent learn from its own experience? | [Early Experience](https://proceedings.mlr.press/v306/zhang26m.html) uses the states reached by the agent. [SPEAR](https://proceedings.iclr.cc/paper_files/paper/2026/hash/6aa4967920e495e90aeeaa3acf18d019-Abstract-Conference.html) gradually shifts from exploration to replaying successful attempts. |
+| Can intermediate feedback improve recovery? | [RLVMR](https://proceedings.iclr.cc/paper_files/paper/2026/hash/baa41b7368408670c6a14e06a04420d9-Abstract-Conference.html) checks reasoning steps. [UI-S1](https://aclanthology.org/2026.acl-long.428/), published as *Experience-driven Multi-turn Reinforcement Learning for GUI Agents*, repairs mismatches with recorded actions. |
+| What if the history gets too long? | [AgentOCR](https://aclanthology.org/2026.acl-long.230/) learns how much to compress a visual record. Compare [Agent-Omit](https://proceedings.mlr.press/v306/ning26a.html), which learns which parts to drop. |
 
-**From turns to teammates.** In a team, the same reward may have a different meaning for a planner and an executor. [Dr. MAS](https://github.com/langfengQ/DrMAS) normalizes advantages separately for each agent. Its [NeurIPS 2026 program entry](https://neurips.cc/virtual/2026/poster/151327) and the [OpenManus-RL framework](https://github.com/OpenManus/OpenManus-RL) are linked here as resources and excluded from the publication counts.
+**From turns to teammates.** In a team, the same reward may have a different meaning for a planner and an executor. [Dr. MAS](https://github.com/langfengQ/DrMAS) normalizes advantages separately for each agent. Its [NeurIPS 2026 program entry](https://neurips.cc/virtual/2026/poster/151327) and the [OpenManus-RL framework](https://github.com/OpenManus/OpenManus-RL) are resources outside the publication counts. See the [multi-agent reading path](#multi-agent-rl-reading-path) for published comparisons.
 
 ### Reward design
 
@@ -483,7 +514,7 @@ The environment determines what feedback is available. An app can expose a scree
 
 ## 4. Learning with people and other agents
 
-A partner’s reply changes what an agent can observe. Check who supplies that reply, who receives the reward, and whether the partner’s policy also changes during training.
+A partner’s reply changes what an agent can observe. Check who supplies that reply, who receives the reward, and whether the partner’s policy also changes during training. For a starting point, see the [multi-agent RL reading path](#multi-agent-rl-reading-path).
 
 ### Dialogue and user assistance
 
@@ -530,16 +561,78 @@ A partner’s reply changes what an agent can observe. Check who supplies that r
 | [MAPoRL2: Multi-Agent Post-Co-Training for Collaborative Large Language Models with Reinforcement Learning](https://aclanthology.org/2025.acl-long.1459/)<br>Park et al. | ACL 2025 | MAPoRL uses verifier scores across turns to train discussion participants, rewarding them for correcting mistakes and persuading teammates. | [Code](https://github.com/chanwoo-park-official/MAPoRL) |
 | [LLM Collaboration with Multi-Agent Reinforcement Learning](https://doi.org/10.1609/aaai.v40i38.40487)<br>Liu et al. | AAAI 2026 | MAGRPO uses a shared reward for writing and coding tasks to train several language models to coordinate across turns. | [Author version](https://arxiv.org/abs/2508.04652) · [Code](https://github.com/OpenMLRL/CoMLRL) |
 | [AgentPO: Enhancing Multi-Agent Collaboration via Reinforcement Learning](https://proceedings.iclr.cc/paper_files/paper/2026/hash/e79a54e19892f7a0b21aa5af3f52b882-Abstract-Conference.html)<br>Sun et al. | ICLR 2026 | Keeps the team structure fixed and trains a collaborator to improve how it interacts with the actor on math problems. | [Code](https://github.com/sunlin-ai/agentpo) |
-| [Stronger-MAS: Multi-Agent Reinforcement Learning for Collaborative LLMs](https://proceedings.iclr.cc/paper_files/paper/2026/hash/f3da4165893c2465fd7e8df453c41ffa-Abstract-Conference.html)<br>Zhao et al. | ICLR 2026 | Groups decisions by both role and turn when comparing rewards, accounting for the different information each team member receives. | [Code](https://github.com/pettingllms-ai/PettingLLMs) |
 | [CoMAS: Co-Evolving Multi-Agent Systems via Interaction Rewards](https://proceedings.iclr.cc/paper_files/paper/2026/hash/372593bd318ad8b34b3a8da77e20272b-Abstract-Conference.html)<br>Xue et al. | ICLR 2026 | Uses a language model to judge interactions during discussion and turns those judgments into rewards for updating each participant. | [Code](https://github.com/xxyQwQ/CoMAS) |
-| [Learning to Deliberate: Meta-policy Collaboration for Agentic LLMs with Multi-agent Reinforcement Learning](https://doi.org/10.1609/aaai.v40i35.40228)<br>Yang and Thomason | AAAI 2026 | Uses SoftRankPO to teach agents when to defend, revise, or concede an answer after seeing what their peers proposed. | [Author version](https://arxiv.org/abs/2509.03817) |
-| [Learning Decentralized LLM Collaboration with Multi-Agent Actor Critic](https://proceedings.mlr.press/v306/liu26k.html)<br>Liu et al. | ICML 2026 | Compares shared and local critics with Monte Carlo updates, finding that a shared critic helps most on long tasks with sparse rewards. | [Code](https://github.com/OpenMLRL/CoMLRL) |
-| [Improving Retrieval-Augmented Generation through Multi-Agent Reinforcement Learning](https://proceedings.neurips.cc/paper_files/paper/2025/hash/af88968c84990a352cedf922b635b140-Abstract-Conference.html)<br>Chen et al. | NeurIPS 2025 | MMOA-RAG keeps the retriever fixed and trains the query rewriter, document selector, and answer generator with a shared score and role-specific penalties. | [Code](https://github.com/chenyiqun/MMOA-RAG) |
-| [DECOR: Learning to Decompose and Collaborate in Deep Search via Multi-Agent Reinforcement Learning](https://proceedings.mlr.press/v306/chen26gp.html)<br>Chen et al. | ICML 2026 | Trains a search planner, a memory filter, and an answer writer using feedback on each role alongside the quality of the team’s answer. |  |
+| [MARTI: A Framework for Multi-Agent LLM Systems Reinforced Training and Inference](https://proceedings.iclr.cc/paper_files/paper/2026/hash/e045c55a71fb4fc04d9a20579415247d-Abstract-Conference.html)<br>Zhang et al. | ICLR 2026 | Supports asynchronous multi-turn conversations and distributed training of LLM teams. Tests collaboration on math with a fixed inference budget. | [Code](https://github.com/TsinghuaC3I/MARTI) |
 
 <!-- /papers -->
 
 **Who gets updated?** Compare AgentPO, which trains a collaborator within a fixed team, with CoMAS, where participants learn from one another during discussion. For a broader view of coordination, see [Awesome Multiagent Systems](https://github.com/JovenQvQ/Awesome-Multiagent-Systems).
+
+### Team training and credit assignment
+
+<!-- papers: Team training and credit assignment -->
+
+| Paper | Venue | Contribution | Resources |
+| --- | --- | --- | --- |
+| [ReMA: Learning to Meta-Think for LLMs with Multi-agent Reinforcement Learning](https://proceedings.neurips.cc/paper_files/paper/2025/hash/b83514e453ff03741a5fb3e5e49f709b-Abstract-Conference.html)<br>Wan et al. | NeurIPS 2025 | Trains a planner to propose a reasoning strategy and a second agent to carry it out. Multi-turn experiments let the two exchange feedback. |  |
+| [Advancing Language Multi-Agent Learning with Credit Re-Assignment for Interactive Environment Generalization](https://proceedings.colm.cc/paper_files/paper/2025/hash/80e354fdac2c7fbf439a51f4853edbac-Abstract-Conference.html)<br>He et al. | COLM 2025 | CollabUIAgents uses LLM judgments to assign credit to individual web actions and builds preference pairs for agents without fixed roles. | [Code](https://github.com/THUNLP-MT/CollabUIAgents) |
+| [Stronger-MAS: Multi-Agent Reinforcement Learning for Collaborative LLMs](https://proceedings.iclr.cc/paper_files/paper/2026/hash/f3da4165893c2465fd7e8df453c41ffa-Abstract-Conference.html)<br>Zhao et al. | ICLR 2026 | Groups decisions by both role and turn when comparing rewards, accounting for the different information each team member receives. | [Code](https://github.com/pettingllms-ai/PettingLLMs) |
+| [Unlocking the Power of Multi-Agent LLM for Reasoning: From Lazy Agents to Deliberation](https://proceedings.iclr.cc/paper_files/paper/2026/hash/62d9ece9e48573b663bc048176cfbff3-Abstract-Conference.html)<br>Zhang et al. | ICLR 2026 | Measures how much each agent influences later reasoning to discourage one partner from doing all the work. A restart action lets the reasoning agent discard misleading history. |  |
+| [Learning Decentralized LLM Collaboration with Multi-Agent Actor Critic](https://proceedings.mlr.press/v306/liu26k.html)<br>Liu et al. | ICML 2026 | Compares shared and local critics with Monte Carlo updates, finding that a shared critic helps most on long tasks with sparse rewards. | [Code](https://github.com/OpenMLRL/CoMLRL) |
+| [TeamTR: Trust-Region Fine-Tuning for Multi-Agent LLM Coordination](https://proceedings.mlr.press/v306/xie26o.html)<br>Xie et al. | ICML 2026 | Evaluates each policy update with a team that already includes earlier updates. A separate trust region limits how far each language model can change. | [Code](https://github.com/Yydc/TeamTR) |
+| [LangMARL: Natural Language Multi-Agent Reinforcement Learning via Semantic Credit Assignment](https://aclanthology.org/2026.emnlp-main.1837/)<br>Yao et al. | EMNLP 2026 | A central critic assigns feedback in words to individual agents. The agents revise their written policies using that feedback and replayed interactions. | [Code](https://github.com/DaRL-GenAI/LangMARL) |
+
+<!-- /papers -->
+
+**Where does control sit?** In [Puppeteer](https://proceedings.neurips.cc/paper_files/paper/2025/hash/f1320d2e2842169c6fc89dcbd80e94d0-Abstract-Conference.html), the controller learns who acts next. In Agent Q-Mix, each member learns a communication policy. In [Multi²](https://proceedings.mlr.press/v306/park26h.html), the planner learns from demonstrations and RL updates the executor.
+
+### Routing and communication
+
+<!-- papers: Routing and communication -->
+
+| Paper | Venue | Contribution | Resources |
+| --- | --- | --- | --- |
+| [Multi-Agent Collaboration via Evolving Orchestration](https://proceedings.neurips.cc/paper_files/paper/2025/hash/f1320d2e2842169c6fc89dcbd80e94d0-Abstract-Conference.html)<br>Dang et al. | NeurIPS 2025 | Puppeteer trains a central controller to choose which agent should act next as the task evolves. | [Code](https://github.com/OpenBMB/ChatDev/tree/puppeteer) |
+| [AMAT: Automated Multi-Agent Topology Design via Reinforcement Learning](https://proceedings.colm.cc/paper_files/paper/2026/hash/0fb98d483fa580e0354bcdd3a003a3f3-Abstract-Conference.html)<br>Zheng et al. | COLM 2026 | Uses tree search to train a policy and value network that build a team workflow one graph operation at a time. |  |
+| [Agent Q-Mix: Selecting the Right Action for LLM Multi-Agent Systems through Reinforcement Learning](https://proceedings.colm.cc/paper_files/paper/2026/hash/6b7eb3627ebe478f4d5233aaff46d480-Abstract-Conference.html)<br>Jiang et al. | COLM 2026 | Uses QMIX to train agents to choose communication actions each round. Their choices form a graph, and the reward balances accuracy against token cost. | [Code](https://github.com/ericjiang18/Agent-Q-Mix) |
+| [Dynamic Context Allocation for Concurrent Multi-Agent LLMs](https://aclanthology.org/2026.emnlp-main.1785/)<br>Na et al. | EMNLP 2026 | Trains a central allocator to edit a shared record and decide which entries each worker can see before each round. Worker roles stay fixed. |  |
+
+<!-- /papers -->
+
+### Debate and verification
+
+<!-- papers: Debate and verification -->
+
+| Paper | Venue | Contribution | Resources |
+| --- | --- | --- | --- |
+| [ACC-Collab: An Actor-Critic Approach to Multi-Agent LLM Collaboration](https://proceedings.iclr.cc/paper_files/paper/2025/hash/e187897ed7780a579a0d76fd4a35d107-Abstract-Conference.html)<br>Estornell et al. | ICLR 2025 | Uses preference optimization to train one model to propose and revise answers and a second to critique them. | [Code](https://github.com/LlenRotse/ACC-Collab) |
+| [Advancing Collaborative Debates with Role Differentiation through Multi-Agent Reinforcement Learning](https://aclanthology.org/2025.acl-long.1105/)<br>Li et al. | ACL 2025 | MLC learns roles as the debate unfolds. It rewards agreement with the target answer while encouraging speakers to develop complementary behaviors. |  |
+| [MALT: Improving Reasoning with Multi-Agent LLM Training](https://proceedings.colm.cc/paper_files/paper/2025/hash/70270a1bc28ecb2a2aefad566c5e556b-Abstract-Conference.html)<br>Motwani et al. | COLM 2025 | Propagates final answer scores back through a tree of attempts to construct training examples for the generator, verifier, and refiner. | [Project](https://multiagentllmtraining.com/) |
+| [Learning to Deliberate: Meta-policy Collaboration for Agentic LLMs with Multi-agent Reinforcement Learning](https://doi.org/10.1609/aaai.v40i35.40228)<br>Yang and Thomason | AAAI 2026 | Uses SoftRankPO to teach agents when to defend, revise, or concede an answer after seeing what their peers proposed. | [Author version](https://arxiv.org/abs/2509.03817) |
+| [Epistemic Gain, Aleatoric Cost: Uncertainty Decomposition in Multi-Agent Debate for Math Reasoning](https://proceedings.mlr.press/v306/qiao26a.html)<br>Qiao et al. | ICML 2026 | UMAD uses uncertainty to distinguish informative disagreement between agents from inconsistent answers by the same agent during math debates. | [Code](https://github.com/qiaodan-cuhk/UMAD) |
+| [Debate-aware Learning Makes LLMs Genuine Debaters](https://aclanthology.org/2026.emnlp-main.1907/)<br>Zhang et al. | EMNLP 2026 | Combines imitation with RL and measures whether agents address rebuttals and revise their beliefs when an opponent makes a strong argument. | [Code](https://github.com/celtics07836/Debate-Aware-Learning) |
+| [Multi-Agent Evolve: LLM Self-Improve through Co-evolution](https://aclanthology.org/2026.emnlp-main.1734/)<br>Chen et al. | EMNLP 2026 | Multi-Agent Evolve trains one model in three roles. A proposer sets challenges, a solver answers, and a judge supplies feedback. | [Code](https://github.com/ulab-uiuc/Multi-agent-evolve) |
+
+<!-- /papers -->
+
+### Teams using tools
+
+<!-- papers: Teams using tools -->
+
+| Paper | Venue | Contribution | Resources |
+| --- | --- | --- | --- |
+| [Improving Retrieval-Augmented Generation through Multi-Agent Reinforcement Learning](https://proceedings.neurips.cc/paper_files/paper/2025/hash/af88968c84990a352cedf922b635b140-Abstract-Conference.html)<br>Chen et al. | NeurIPS 2025 | MMOA-RAG keeps the retriever fixed and trains the query rewriter, document selector, and answer generator with a shared score and role-specific penalties. | [Code](https://github.com/chenyiqun/MMOA-RAG) |
+| [End-to-End Optimization of LLM-Driven Multi-Agent Search Systems via Heterogeneous-Group-Based Reinforcement Learning](https://aclanthology.org/2026.acl-long.1399/)<br>Chen et al. | ACL 2026 | MHGPO compares groups of complete search attempts to train a query rewriter, a snippet reranker, and an answer writer against the same task outcome. |  |
+| [DECOR: Learning to Decompose and Collaborate in Deep Search via Multi-Agent Reinforcement Learning](https://proceedings.mlr.press/v306/chen26gp.html)<br>Chen et al. | ICML 2026 | Trains a search planner, a memory filter, and an answer writer using feedback on each role alongside the quality of the team’s answer. |  |
+| [Assembling the CREW: A Collaborative Multi-agent Reinforcement Learning Framework for Automated Related Work Generation](https://aclanthology.org/2026.emnlp-main.2052/)<br>Dang et al. | EMNLP 2026 | Uses independent PPO to teach agents when to retrieve papers, share evidence, write text, or critique a draft of a related work section. | [Code](https://github.com/YenPBao/CREW-Collaborative-MARL) |
+| [MARS2: Scaling Multi-Agent Tree Search via Reinforcement Learning for Code Generation](https://aclanthology.org/2026.acl-long.1538/)<br>Li et al. | ACL 2026 | Code generation agents explore a shared search tree. Each agent learns from the rewards along paths it helped construct. |  |
+| [Mixture-of-Minds: Multi-Agent Reinforcement Learning for Table Understanding](https://aclanthology.org/2026.acl-long.112/)<br>Zhou et al. | ACL 2026 | Trains a planner, coder, and answerer with rewards for the plan, execution, and answer on table questions. Tree search supplies example trajectories. | [Code](https://github.com/Tonyzhou98/mixture-of-minds) |
+| [MARS-SQL: A Multi-Agent Reinforcement Learning Framework For Text-To-SQL](https://proceedings.mlr.press/v306/yang26dh.html)<br>Yang et al. | ICML 2026 | The query generator learns from executing SQL against a live database. Separate agents identify relevant schema elements and select a solution. | [Code](https://github.com/YangHaolin0526/MARS-SQL) |
+| [Multi²: Hierarchical Multi-Agent Decision-Making with LLM-Based Agents in Interactive Environments](https://proceedings.mlr.press/v306/park26h.html)<br>Park and Kwon | ICML 2026 | A supervised planner proposes subgoals. The executor learns individual actions first from offline data and then by interacting with the environment. | [Code](https://github.com/park-sangeun/Multi-Square) |
+
+<!-- /papers -->
+
+[Back to the multi-agent reading path](#multi-agent-rl-reading-path)
 
 ### Strategic interaction and self-play
 
@@ -547,6 +640,7 @@ A partner’s reply changes what an agent can observe. Check who supplies that r
 
 | Paper | Venue | Contribution | Resources |
 | --- | --- | --- | --- |
+| [Learning with Opponent-Learning Awareness](https://doi.org/10.65109/hgwa8807)<br>Foerster et al. | AAMAS 2018 | LOLA anticipates how a policy change will affect an opponent’s next learning step and uses that response to guide its own update. | [Author version](https://www.cs.ox.ac.uk/people/shimon.whiteson/pubs/foersteraamas18.pdf) · [Code](https://github.com/alshedivat/lola) |
 | [How to Motivate Your Dragon: Teaching Goal-Driven Agents to Speak and Act in Fantasy Worlds](https://aclanthology.org/2021.naacl-main.64/)<br>Ammanabrolu et al. | NAACL 2021 | Trains a character to choose between speaking to another character and acting in the game world while pursuing a quest. |  |
 | [Language Agents with Reinforcement Learning for Strategic Play in the Werewolf Game](https://proceedings.mlr.press/v235/xu24ad.html)<br>Xu et al. | ICML 2024 | Uses a language model to propose possible statements and moves in Werewolf and an RL policy to select among them. |  |
 | [Learning to Discuss Strategically: A Case Study on One Night Ultimate Werewolf](https://proceedings.neurips.cc/paper_files/paper/2024/hash/8cea78701eb986f3ec357eb9b7c6badd-Abstract-Conference.html)<br>Jin et al. | NeurIPS 2024 | Learns a discussion policy for One Night Ultimate Werewolf and uses it to guide what the language agent says as players’ beliefs change. | [Code](https://github.com/KylJin/Werewolf) |
@@ -633,6 +727,80 @@ Check what the environment can verify. A benchmark that exposes database state c
 <!-- /papers -->
 
 [Back to topics](#browse-by-topic)
+
+## 6. Multi-agent RL foundations
+
+These papers use games, control tasks, and human partners to study coordination. When a method uses **centralized training with decentralized execution**, ask what a critic can see during training and what information each agent will actually have when it acts.
+
+### Policy updates and team credit
+
+<!-- papers: Policy updates and team credit -->
+
+| Paper | Venue | Contribution | Resources |
+| --- | --- | --- | --- |
+| [Multi-Agent Actor-Critic for Mixed Cooperative-Competitive Environments](https://proceedings.neurips.cc/paper_files/paper/2017/hash/68a9750337a418a86fe06c1991a1d64c-Abstract.html)<br>Lowe et al. | NeurIPS 2017 | MADDPG gives each critic access to other agents’ observations and actions during training. Each actor still acts on local information. | [Code (archived)](https://github.com/openai/maddpg) |
+| [Counterfactual Multi-Agent Policy Gradients](https://cdn.aaai.org/ojs/11794/11794-13-15322-1-2-20201228.pdf)<br>Foerster et al. | AAAI 2018 | COMA compares the chosen action with alternatives for the same agent, holding its teammates’ actions fixed to estimate individual credit. | [Author version](https://arxiv.org/abs/1705.08926) · [Code](https://github.com/oxwhirl/pymarl) |
+| [QMIX: Monotonic Value Function Factorisation for Deep Multi-Agent Reinforcement Learning](https://proceedings.mlr.press/v80/rashid18a.html)<br>Rashid et al. | ICML 2018 | Combines local action values monotonically so that each agent can choose its own best action and the team still maximizes the learned joint value. | [Code](https://github.com/oxwhirl/pymarl) |
+| [QTRAN: Learning to Factorize with Transformation for Cooperative Multi-Agent Reinforcement Learning](https://proceedings.mlr.press/v97/son19a.html)<br>Son et al. | ICML 2019 | Transforms the joint value function to preserve optimal joint actions without requiring the original values to mix monotonically. | [Code](https://github.com/Sonkyunghwan/QTRAN) |
+| [QPLEX: Duplex Dueling Multi-Agent Q-Learning](https://openreview.net/forum?id=Rcmk0xxIQV)<br>Wang et al. | [ICLR 2021](https://iclr.cc/virtual/2021/poster/3237) | Separates state values from action advantages so local greedy choices agree with the team optimum across a wider class of value functions. | [Code](https://github.com/wjh720/QPLEX) |
+| [The Surprising Effectiveness of PPO in Cooperative Multi-Agent Games](https://proceedings.neurips.cc/paper_files/paper/2022/hash/9c1535a02f0ce079433344e14d910597-Abstract-Datasets_and_Benchmarks.html)<br>Yu et al. | NeurIPS 2022 (Datasets and Benchmarks) | Tests PPO across cooperative games and shows how the critic’s inputs, data reuse, and clipping affect MAPPO as a baseline. | [Code](https://github.com/marlbenchmark/on-policy) |
+| [Trust Region Policy Optimisation in Multi-Agent Reinforcement Learning](https://openreview.net/forum?id=EcGGFkNTxdJ)<br>Kuba et al. | [ICLR 2022](https://iclr.cc/virtual/2022/poster/6244) | HATRPO and HAPPO update teammates in sequence. Each update accounts for the changes that earlier agents made to their policies. | [Code](https://github.com/PKU-MARL/HARL) |
+| [Multi-Agent Reinforcement Learning is a Sequence Modeling Problem](https://proceedings.neurips.cc/paper_files/paper/2022/hash/69413f87e5a34897cd010ca698097d0a-Abstract-Conference.html)<br>Wen et al. | NeurIPS 2022 | The Multi-Agent Transformer (MAT) generates a joint action one agent at a time, conditioning later choices on the actions already selected. | [Code](https://github.com/PKU-MARL/Multi-Agent-Transformer) |
+
+<!-- /papers -->
+
+**From values to messages.** In [QMIX](https://proceedings.mlr.press/v80/rashid18a.html), agents choose actions using local values. [Agent Q-Mix](https://proceedings.colm.cc/paper_files/paper/2026/hash/6b7eb3627ebe478f4d5233aaff46d480-Abstract-Conference.html) applies the same idea to communication. Which messages are worth their cost if the team only gets credit for the final answer?
+
+### Roles and communication
+
+<!-- papers: Roles and communication -->
+
+| Paper | Venue | Contribution | Resources |
+| --- | --- | --- | --- |
+| [Learning to Communicate with Deep Multi-Agent Reinforcement Learning](https://proceedings.neurips.cc/paper_files/paper/2016/hash/c7635bfd99248a2cdef8249ef7bfbef4-Abstract.html)<br>Foerster et al. | NeurIPS 2016 | Contrasts learning discrete messages as actions in RIAL with passing gradients through the communication channel during training in DIAL. | [Code](https://github.com/iassael/learning-to-communicate) |
+| [TarMAC: Targeted Multi-Agent Communication](https://proceedings.mlr.press/v97/das19a.html)<br>Das et al. | ICML 2019 | Learns what to send and whom to address. Recipients use attention to weigh incoming messages before acting. |  |
+| [ROMA: Multi-Agent Reinforcement Learning with Emergent Roles](https://proceedings.mlr.press/v119/wang20f.html)<br>Wang et al. | ICML 2020 | Infers each agent’s role from its local history. Agents can share behavior within a role and specialize across roles. | [Code](https://github.com/TonghanWang/ROMA) |
+| [Exponential Topology-enabled Scalable Communication in Multi-agent Reinforcement Learning](https://proceedings.iclr.cc/paper_files/paper/2025/hash/3514dbacaebf0f38b25adfe59ed81a8a-Abstract-Conference.html)<br>Li et al. | ICLR 2025 | ExpoComm routes messages along a sparse graph with short paths and lets each agent accumulate information across rounds. | [Code](https://github.com/LXXXXR/ExpoComm) |
+| [Multi-Agent Credit Assignment with Pretrained Language Models](https://proceedings.mlr.press/v258/li25e.html)<br>Li et al. | AISTATS 2025 | SAMA prompts a language model to divide goals among teammates and revise the assignment when execution goes wrong. | [Prompts](https://github.com/ewanlee/SAMA) |
+| [L2M2: A Hierarchical Framework Integrating Large Language Model and Multi-agent Reinforcement Learning](https://ijcai.org/proceedings/2025/12)<br>Geng et al. | IJCAI 2025 | Uses an LLM to set subgoals and tests whether teams can execute them with either newly trained or pretrained low-level policies. |  |
+| [TACTIC: Task-Aware Sparse Coordination Graphs for Multi-Task Multi-agent Reinforcement Learning](https://proceedings.mlr.press/v306/peng26f.html)<br>Peng et al. | ICML 2026 | Learns to recognize the task from past trajectories and prunes interactions between agents whose joint choices barely affect the payoff. |  |
+| [Learning Efficient and Interpretable Multi-Agent Communication](https://proceedings.iclr.cc/paper_files/paper/2026/hash/31c2731c649192db52a29e34f253326f-Abstract-Conference.html)<br>Du et al. | ICLR 2026 | GLC compresses messages into discrete symbols and aligns them with human concepts using examples from a language model. |  |
+| [LLM-Guided Communication for Cooperative Multi-Agent Reinforcement Learning](https://proceedings.mlr.press/v306/bae26c.html)<br>Bae et al. | ICML 2026 | LMAC asks an LLM to revise a communication protocol based on how well each agent can reconstruct the state from its messages. | [Code](https://github.com/SaaangJun/LMAC) |
+
+<!-- /papers -->
+
+### Coordination with unfamiliar partners
+
+<!-- papers: Coordination with unfamiliar partners -->
+
+| Paper | Venue | Contribution | Resources |
+| --- | --- | --- | --- |
+| [On the Utility of Learning about Humans for Human-AI Coordination](https://proceedings.neurips.cc/paper_files/paper/2019/hash/f5b1b89d98b7286673128a5fb112cb9a-Abstract.html)<br>Carroll et al. | NeurIPS 2019 | Pairs Overcooked agents with people and compares self-play with training alongside a model of human behavior. | [Environment](https://github.com/HumanCompatibleAI/overcooked_ai) |
+| [“Other-Play” for Zero-Shot Coordination](https://proceedings.mlr.press/v119/hu20a.html)<br>Hu et al. | ICML 2020 | Randomizes equivalent ways of representing the game during training so independently trained partners rely less on arbitrary conventions. |  |
+| [Off-Belief Learning](https://proceedings.mlr.press/v139/hu21c.html)<br>Hu et al. | ICML 2021 | Interprets past actions using a fixed reference policy while optimizing future play. Hanabi tests whether partners can coordinate without shared training. | [Code (archived)](https://github.com/facebookresearch/off-belief-learning) |
+| [Collaborating with Humans without Human Data](https://proceedings.neurips.cc/paper_files/paper/2021/hash/797134c3e42371bb4979a462eb2f042a-Abstract.html)<br>Strouse et al. | NeurIPS 2021 | Fictitious Co-Play trains with a frozen population that includes earlier checkpoints, then tests collaboration with people and new agents. |  |
+| [LLM-Assisted Semantically Diverse Teammate Generation for Efficient Multi-agent Coordination](https://proceedings.mlr.press/v267/li25dq.html)<br>Li et al. | ICML 2025 | SemDiv turns descriptions of different ways to cooperate into rewards, then trains teammates to exhibit those behaviors. | [Code](https://github.com/lilh76/SemDiv) |
+| [Cross-environment Cooperation Enables Zero-shot Multi-agent Coordination](https://proceedings.mlr.press/v267/jha25b.html)<br>Jha et al. | ICML 2025 | Varies the environment while keeping a single training partner and tests whether the resulting skills transfer to new teammates and tasks. | [Code](https://github.com/KJha02/crossEnvCooperation) |
+| [Unsupervised Partner Design Enables Robust Ad-hoc Teamwork](https://proceedings.mlr.press/v306/ruhdorfer26a.html)<br>Ruhdorfer et al. | ICML 2026 | Generates partners during training and selects those the agent can still learn from. Tests adaptation with both unseen policies and people. |  |
+
+<!-- /papers -->
+
+**What varies during training?** Fictitious Co-Play varies teammates, Cross-Environment Cooperation varies tasks, and Unsupervised Partner Design can vary both. Keep these comparisons separate when measuring transfer.
+
+### Multi-agent environments
+
+<!-- papers: Multi-agent environments -->
+
+| Paper | Venue | Contribution | Resources |
+| --- | --- | --- | --- |
+| [SMACv2: An Improved Benchmark for Cooperative Multi-Agent Reinforcement Learning](https://proceedings.neurips.cc/paper_files/paper/2023/hash/764c18ad230f9e7bf6a77ffc2312c55e-Abstract-Datasets_and_Benchmarks.html)<br>Ellis et al. | NeurIPS 2023 (Datasets and Benchmarks) | Randomizes team composition and starting positions to test whether agents react to observations or simply replay a fixed sequence of actions. | [Code](https://github.com/oxwhirl/smacv2) |
+| [JaxMARL: Multi-Agent RL Environments and Algorithms in JAX](https://proceedings.neurips.cc/paper_files/paper/2024/hash/5aee125f052c90e326dcf6f380df94f6-Abstract-Datasets_and_Benchmarks_Track.html)<br>Rutherford et al. | NeurIPS 2024 (Datasets and Benchmarks) | Runs MARL baselines and environments in parallel with JAX. Its SMAX environment supports self-play without running the StarCraft II engine. | [Code](https://github.com/bold-lab-ai/JaxMARL) |
+| [SocialJax: An Evaluation Suite for Multi-agent Reinforcement Learning in Sequential Social Dilemmas](https://proceedings.iclr.cc/paper_files/paper/2026/hash/5681251fa039cf49d6d11b906eded1b3-Abstract-Conference.html)<br>Guo et al. | ICLR 2026 | Provides sequential social dilemmas in JAX for studying how agents balance personal rewards and group outcomes over time. | [Code](https://github.com/cooperativex/SocialJax) |
+| [MEAL: A Benchmark for Continual Multi-Agent Reinforcement Learning](https://proceedings.mlr.press/v306/tomilin26a.html)<br>Tomilin et al. | ICML 2026 | Tests how well cooperative policies retain earlier skills as a team learns sequences of up to 100 tasks. | [Code](https://github.com/TTomilin/MEAL) |
+
+<!-- /papers -->
+
+[Back to the multi-agent reading path](#multi-agent-rl-reading-path) · [Back to topics](#browse-by-topic)
 
 ## Contributing
 

@@ -13,11 +13,14 @@ COUNT = re.compile(r"<!-- count -->.*?<!-- /count -->")
 FIELDS = ("key", "section", "title", "authors", "venue", "year", "paper", "alternate",
           "resource", "resource_url", "note", "publication", "doi", "volume", "number", "pages")
 CONFERENCES = {
-    "AAAI", "AAMAS", "ACL", "COLM", "CVPR", "EACL", "EMNLP", "ICCV", "ICLR", "ICML",
-    "KDD", "KDD Applied Data Science", "NAACL", "NeurIPS",
+    "AAAI", "AAMAS", "ACL", "AISTATS", "COLM", "CVPR", "EACL", "EMNLP", "ICCV", "ICLR",
+    "ICML", "IJCAI", "KDD", "KDD Applied Data Science", "NAACL", "NeurIPS",
     "NeurIPS Datasets and Benchmarks", "SIGIR", "WWW",
 }
-JOURNALS = {"ACM Computing Surveys", "AI Open", "IEEE TNNLS", "TMLR"}
+JOURNALS = {
+    "ACM Computing Surveys", "AI Open", "Artificial Intelligence Review", "IEEE TNNLS",
+    "JAAMAS", "Swarm and Evolutionary Computation", "TMLR",
+}
 SURVEY_VENUES = CONFERENCES | JOURNALS | {
     "AACL-IJCNLP", "ACL Findings", "EMNLP Findings", "IJCAI Survey Track",
 }
@@ -66,7 +69,10 @@ def validate(rows):
                     and all(part.strip() for part in name.split(",")) for name in names)
                 and not re.search(r"(^and | and$| and and |;)", row["authors"]),
                 "check the author names and separate them with ' and '")
-        if row["pages"]:
+        if row["pages"].startswith("Article "):
+            require(row["venue"] in JOURNALS and re.fullmatch(r"Article [0-9]+", row["pages"]),
+                    "expected a journal article number")
+        elif row["pages"]:
             pages = re.fullmatch(r"(\d+)(?:[-–](\d+))?", row["pages"])
             require(pages and (not pages[2] or int(pages[1]) <= int(pages[2])), "invalid page range")
         if row["section"] != last_section:
@@ -176,7 +182,9 @@ def bibtex(row):
               "journal" if article else "booktitle": row["publication"], "year": row["year"],
               "volume": row["volume"], "number": row["number"],
               "pages": re.sub(r"[-–]+", "--", row["pages"]), "doi": row["doi"], "url": row["paper"]}
-    if row["venue"] == "ICML":
+    if row["pages"].startswith("Article "):
+        fields["note"] = fields.pop("pages")
+    if row["venue"] in {"ICML", "AISTATS"}:
         fields["series"] = "Proceedings of Machine Learning Research"
     lines = []
     for name, value in fields.items():
@@ -208,20 +216,19 @@ def venue_index(rows, citations):
         else:
             venue, _ = venue_track(row)
             groups[venue][row["year"]].append(row)
-    years = sorted({year for editions in groups.values() for year in editions}, reverse=True)
     lines = [
         "# Papers by venue and year", "",
         "[Browse by topic](README.md#browse-by-topic) · [Surveys](#surveys) · [CSV](papers.csv) · [BibTeX](papers.bib)", "",
         "## Conference papers", "",
-        "Select a count to jump to that edition. Each citation key links to the full BibTeX entry. "
+        "Select a year to jump to that edition. Each citation key links to the full BibTeX entry. "
         "Counts cover this reading list and exclude the surveys listed separately below.", "",
-        "| Conference | Total | " + " | ".join(years) + " |",
-        "| --- | ---: |" + " ---: |" * len(years),
+        "| Conference | Total | Year (papers) |",
+        "| --- | ---: | --- |",
     ]
     for venue, editions in sorted(groups.items()):
-        counts = [f"[{len(editions[y])}](#{anchor(venue)}-{y})" if y in editions else "–" for y in years]
+        counts = [f"[{y} ({len(editions[y])})](#{anchor(venue)}-{y})" for y in sorted(editions, reverse=True)]
         total = sum(map(len, editions.values()))
-        lines.append(f"| {venue} | {total} | " + " | ".join(counts) + " |")
+        lines.append(f"| {venue} | {total} | " + " · ".join(counts) + " |")
 
     def add_table(heading, papers):
         lines.extend(["", f"## {heading}", "", "| Paper | Topic | BibTeX |", "| --- | --- | --- |"])
