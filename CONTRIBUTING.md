@@ -1,6 +1,6 @@
 # Contributing
 
-[Suggest a paper](https://github.com/Jiangwen-Dong/Awesome-Agentic-RL/issues/new?template=suggest-paper.yml) or [report a correction](https://github.com/Jiangwen-Dong/Awesome-Agentic-RL/issues/new). For a correction, please include the paper title and a source for the change.
+[Suggest a paper](https://github.com/JovenQvQ/Awesome-Agentic-RL/issues/new?template=suggest-paper.yml) or [report a correction](https://github.com/JovenQvQ/Awesome-Agentic-RL/issues/new). For a correction, please include the paper title and a source for the change.
 
 ## Selection
 

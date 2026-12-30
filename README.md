@@ -2,7 +2,7 @@
 
 A curated guide to **agentic reinforcement learning (RL)** for language and multimodal agents. How does an agent learn when to search again, revise a program, ask for clarification, or stop if the reward comes many turns later?
 
-Updated 30 December 2026 · <!-- count -->**225 conference papers · 20 published surveys**<!-- /count --> · [CSV](papers.csv) · [BibTeX](papers.bib) · [Suggest a paper](https://github.com/Jiangwen-Dong/Awesome-Agentic-RL/issues/new?template=suggest-paper.yml)
+Updated 30 December 2026 · <!-- count -->**225 conference papers · 20 published surveys**<!-- /count --> · [CSV](papers.csv) · [BibTeX](papers.bib) · [Suggest a paper](https://github.com/JovenQvQ/Awesome-Agentic-RL/issues/new?template=suggest-paper.yml)
 
 ## Browse by topic
 
@@ -525,7 +525,7 @@ A partner’s reply changes what an agent can observe. Check who supplies that r
 
 <!-- /papers -->
 
-**Who gets updated?** Compare AgentPO, which trains a collaborator within a fixed team, with CoMAS, where participants learn from one another during discussion. For a broader view of coordination, see [Awesome Multiagent Systems](https://github.com/Jiangwen-Dong/Awesome-Multiagent-Systems).
+**Who gets updated?** Compare AgentPO, which trains a collaborator within a fixed team, with CoMAS, where participants learn from one another during discussion. For a broader view of coordination, see [Awesome Multiagent Systems](https://github.com/JovenQvQ/Awesome-Multiagent-Systems).
 
 ### Strategic interaction and self-play
 
@@ -622,7 +622,7 @@ Check what the environment can verify. A benchmark that exposes database state c
 
 ## Contributing
 
-[Suggest a paper](https://github.com/Jiangwen-Dong/Awesome-Agentic-RL/issues/new?template=suggest-paper.yml) or read the [selection and contribution guide](CONTRIBUTING.md).
+[Suggest a paper](https://github.com/JovenQvQ/Awesome-Agentic-RL/issues/new?template=suggest-paper.yml) or read the [selection and contribution guide](CONTRIBUTING.md).
 
 ## License
 

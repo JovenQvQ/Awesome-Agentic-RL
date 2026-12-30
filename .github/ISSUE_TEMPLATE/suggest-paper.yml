@@ -4,7 +4,7 @@ title: "Paper suggestion — "
 body:
   - type: markdown
     attributes:
-      value: Please add the paper title to the issue title and check the [reading list](https://github.com/Jiangwen-Dong/Awesome-Agentic-RL#readme) for earlier versions.
+      value: Please add the paper title to the issue title and check the [reading list](https://github.com/JovenQvQ/Awesome-Agentic-RL#readme) for earlier versions.
   - type: dropdown
     id: kind
     attributes:
