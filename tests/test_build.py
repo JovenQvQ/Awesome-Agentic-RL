@@ -1,5 +1,5 @@
 """Offline regression tests for catalogue edits and cross-file links."""
-import csv
+import io
 import re
 import unittest
 
@@ -17,6 +17,31 @@ def paper(**changes):
 
 
 class ValidationTests(unittest.TestCase):
+    def test_repeated_column_cannot_overwrite_a_field(self):
+        header = ",".join(build.FIELDS) + ",pages"
+        values = ",".join(paper().values()) + ",99-101"
+        with self.assertRaisesRegex(ValueError, "line 1"):
+            build.read_catalogue(io.StringIO(header + "\n" + values))
+
+    def test_publication_identifiers(self):
+        for record, prefix in [("D17-1259", "10.18653/v1/"), ("2026.emnlp-main.1", "10.18653/")]:
+            row = paper(venue="EMNLP", doi=prefix + record, paper=f"https://aclanthology.org/{record}/")
+            build.validate([row])
+            with self.assertRaisesRegex(ValueError, "Anthology ID"):
+                build.validate([dict(row, doi=prefix + "wrong")])
+        with self.assertRaisesRegex(ValueError, "PMLR volume"):
+            build.validate([paper(volume="306")])
+        build.validate([paper(volume="267")])
+
+    def test_proceedings_edition_and_track(self):
+        link = "https://proceedings.neurips.cc/paper_files/paper/2022/hash/a-Abstract-Datasets_and_Benchmarks.html"
+        row = paper(venue="NeurIPS Datasets and Benchmarks", year="2022", paper=link)
+        build.validate([row])
+        with self.assertRaisesRegex(ValueError, "NeurIPS track"):
+            build.validate([dict(row, venue="NeurIPS")])
+        with self.assertRaisesRegex(ValueError, "conference year"):
+            build.validate([dict(row, year="2023")])
+
     def test_rejects_invalid_rows_before_rendering(self):
         for changes in [{"authors": "A and  and B"}, {"authors": "A and "},
                         {"authors": "A and , Smith"}, {"authors": "A; B"},
@@ -118,8 +143,7 @@ class RenderingTests(unittest.TestCase):
 
     def test_complete_catalogue_and_citation_ranges(self):
         with (build.ROOT / "papers.csv").open(encoding="utf-8", newline="") as source:
-            rows = list(csv.DictReader(source))
-        build.validate(rows)
+            rows = build.read_catalogue(source)
         source = (build.ROOT / "README.md").read_text(encoding="utf-8")
         self.assertEqual(build.readme(source, rows), source)
         bib, citations = build.bibliography(rows)

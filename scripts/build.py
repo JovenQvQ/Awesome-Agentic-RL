@@ -44,6 +44,16 @@ def venue_label(row):
     return f"{venue} {row['year']}" + (f" ({track})" if track else "")
 
 
+def read_catalogue(source):
+    reader = csv.DictReader(source)
+    # Check before mapping values to names. A repeated header would hide a field.
+    if tuple(reader.fieldnames or ()) != FIELDS:
+        raise ValueError("papers.csv line 1 — check the CSV header for missing, repeated or reordered fields")
+    rows = list(reader)
+    validate(rows)
+    return rows
+
+
 def validate(rows):
     seen = defaultdict(set)
     if not rows:
@@ -94,6 +104,18 @@ def validate(rows):
                 "use the publication as the primary link")
         if paper.hostname == "doi.org":
             require(paper.path[1:].casefold() == row["doi"].casefold(), "DOI and publication URL differ")
+        elif paper.hostname == "aclanthology.org" and row["doi"]:
+            # Both v1/<id> and <id> are in use, including old IDs such as D17-1259.
+            require(row["doi"].rsplit("/", 1)[-1].casefold() == paper.path.strip("/").casefold(),
+                    "DOI and ACL Anthology ID differ")
+        elif paper.hostname == "proceedings.mlr.press" and row["volume"]:
+            require(paper.path.startswith(f"/v{row['volume']}/"), "PMLR volume and publication URL differ")
+        elif paper.hostname in {"proceedings.iclr.cc", "proceedings.colm.cc", "proceedings.neurips.cc"}:
+            require(f"/{row['year']}/" in paper.path, "conference year and publication URL differ")
+            if paper.hostname == "proceedings.neurips.cc":
+                require(("Datasets_and_Benchmarks" in paper.path) ==
+                        (row["venue"] == "NeurIPS Datasets and Benchmarks"),
+                        "NeurIPS track and publication URL differ")
         for field in ("key", "title", "paper", "doi"):
             value = row[field]
             if not value:
@@ -257,8 +279,7 @@ def main():
     parser.add_argument("--check", action="store_true", help="report outdated files without rewriting them")
     args = parser.parse_args()
     with (ROOT / "papers.csv").open(encoding="utf-8", newline="") as source:
-        rows = list(csv.DictReader(source))
-    validate(rows)
+        rows = read_catalogue(source)
     md = ROOT / "README.md"
     bib, citations = bibliography(rows)
     outputs = {md: readme(md.read_text(encoding="utf-8"), rows),
