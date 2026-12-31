@@ -1,4 +1,4 @@
-"""Render the reading list, venue index and bibliography from papers.csv offline."""
+"""Render the reading list, venue index and bibliographies from papers.csv offline."""
 import argparse
 import csv
 import re
@@ -25,6 +25,19 @@ SURVEY_VENUES = CONFERENCES | JOURNALS | {
     "AACL-IJCNLP", "ACL Findings", "EMNLP Findings", "IJCAI Survey Track",
 }
 TRACKS = ("Findings", "Survey Track", "Datasets and Benchmarks", "Applied Data Science")
+MARL_SECTIONS = {
+    "Surveys on multi-agent learning", "Cooperative agents", "Team training and credit assignment",
+    "Routing and communication", "Debate and verification", "Teams using tools",
+    "Negotiation and social reasoning", "Strategic interaction and self-play",
+    "Policy updates and team credit", "Roles and communication",
+    "Coordination with unfamiliar partners", "Multi-agent environments",
+}
+# These studies are filed under proof assistants and transfer, respectively.
+MARL_CROSS_REFERENCES = {"xin2026bfsprover", "yu2026simulator"}
+
+
+def multi_agent_papers(rows):
+    return [row for row in rows if row["section"] in MARL_SECTIONS or row["key"] in MARL_CROSS_REFERENCES]
 
 
 def survey(row):
@@ -284,6 +297,7 @@ def main():
     bib, citations = bibliography(rows)
     outputs = {md: readme(md.read_text(encoding="utf-8"), rows),
                ROOT / "papers.bib": bib,
+               ROOT / "marl.bib": bibliography(multi_agent_papers(rows))[0],
                ROOT / "VENUES.md": venue_index(rows, citations)}
     for path, expected in outputs.items():
         if args.check:

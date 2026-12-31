@@ -26,13 +26,15 @@ Check the first page before replacing a byline with an automatic export. The cat
 
 Keep the publication title and the method name distinct. For example, the [ACL Anthology record](https://aclanthology.org/2025.acl-long.1459/) uses *MAPoRL2* in its citation, while the authors call their method *MAPoRL*.
 
+Search for both the citation title and the PDF heading before adding a paper. For example, the [ICLR record for GEM](https://proceedings.iclr.cc/paper_files/paper/2026/hash/b3956812189001f673d29c626bc897ae-Abstract-Conference.html) uses *Generalist LLMs*. The [published PDF](https://proceedings.iclr.cc/paper_files/paper/2026/file/b3956812189001f673d29c626bc897ae-Paper-Conference.pdf) uses *Agentic LLMs* and includes Chuen Yang Beh in the byline. We use the record title and the printed author list. The [survey of process reward models](https://aclanthology.org/2026.acl-long.163/) also has a different [PDF title](https://aclanthology.org/2026.acl-long.163.pdf).
+
 ## Making a pull request
 
 1. Add one row to [papers.csv](papers.csv) in the most specific section. Reuse the section name of a nearby entry. Place each paper once, in reading order.
 2. Copy the full author list in publication order, separating names with ` and `. For a multiword family name, use BibTeX’s `Family Name, Given Name` form and quote the whole CSV field. Use a unique citation key such as `zhou2024archer`. Keep existing keys stable.
 3. Link the official record and include a DOI when available. If a journal uses an article number in place of a page range, enter it as `Article 4` in `pages`. The build preserves it in the BibTeX note. An optional second link can point to an author version or the official conference page. Check for changes in title and byline. Only link resources released or endorsed by the authors. When a repository contains just a demo, inference scripts, or evaluation code, label it accordingly. Leave unverified fields empty.
 4. Write a short original note about what the agent learns or what the study tests. Name a task, signal, or comparison that distinguishes it from nearby work. Include the method name when it differs from the paper title.
-5. Regenerate the files, run the checks below, and verify the external links. Include [papers.csv](papers.csv), [README.md](README.md), [VENUES.md](VENUES.md), and [papers.bib](papers.bib) in the pull request when they change.
+5. Regenerate the files, run the checks below, and verify the external links. Include [papers.csv](papers.csv), [README.md](README.md), [VENUES.md](VENUES.md), [papers.bib](papers.bib), and [marl.bib](marl.bib) in the pull request when they change.
 
 ## Building and checking the list
 
@@ -44,7 +46,9 @@ python3 scripts/build.py --check
 python3 -B -m unittest discover -s tests
 ```
 
-The build replaces the count and marked tables in the README and regenerates the entire venue index and bibliography. The `--check` command only reads files. The tests verify the citation links down to their line ranges. Publication status, relevance, bylines, and release contents still need human review.
+The build replaces the count and marked tables in the README and regenerates the venue index and both bibliographies. The `--check` command only reads files. It checks the CSV structure and compares identifiers, years, volumes, and tracks against supported publication URLs. The tests verify citation line ranges. Publication status, relevance, bylines, and release contents still need human review.
+
+The multi-agent bibliography includes the multi-agent surveys, team and strategy sections, and MARL foundations. For a new multi-agent section, update `MARL_SECTIONS` in [scripts/build.py](scripts/build.py). For a paper filed elsewhere that also studies multi-agent learning, add its key to `MARL_CROSS_REFERENCES`. Keep one row per paper in the CSV.
 
 - **New topics** need a link under *Browse by topic* and a matching third-level heading in the README. Copy a nearby pair of `<!-- papers: Topic name -->` and `<!-- /papers -->` markers. Keep headings and CSV sections in the same order. Survey sections start with `Surveys `.
 - **New venues** need a check of the publisher’s citation format. Register the venue in the appropriate set near the top of [scripts/build.py](scripts/build.py). The conference and survey categories are independent of BibTeX entry type. For example, AAAI registers its conference papers as articles with both a volume and an issue.

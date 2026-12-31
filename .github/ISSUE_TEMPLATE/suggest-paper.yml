@@ -33,7 +33,7 @@ body:
     id: rationale
     attributes:
       label: How does this paper fit?
-      description: Describe an action the agent takes, what it observes, and how the learning signal affects the policy. For a survey, explain which question it helps readers answer.
+      description: Describe an action, the observation that follows, and how the reward or preference changes the policy. For teams, specify which agents learn and whether they share a policy. For a survey, explain which question it helps readers answer.
     validations:
       required: true
   - type: input

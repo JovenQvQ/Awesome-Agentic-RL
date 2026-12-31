@@ -141,6 +141,23 @@ class RenderingTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "markers"):
             build.readme("<!-- count --><!-- /count -->", [paper()])
 
+    def test_multi_agent_export_uses_full_catalogue_entries(self):
+        with (build.ROOT / "papers.csv").open(encoding="utf-8", newline="") as source:
+            rows = build.read_catalogue(source)
+        self.assertLessEqual(build.MARL_SECTIONS, {row["section"] for row in rows})
+        self.assertLessEqual(build.MARL_CROSS_REFERENCES, {row["key"] for row in rows})
+        selected = build.multi_agent_papers(rows)
+        keys = {row["key"] for row in selected}
+        self.assertIn("foerster2018coma", keys)
+        self.assertIn("jaques2019influence", keys)
+        self.assertIn("wei2026communication", keys)
+        self.assertIn("yu2026simulator", keys)
+        self.assertNotIn("yao2022webshop", keys)
+        entries = (build.ROOT / "papers.bib").read_text(encoding="utf-8").strip().split("\n\n")
+        expected = [entry for entry in entries if entry.split("{", 1)[1].split(",", 1)[0] in keys]
+        self.assertEqual(len(expected), len(selected))
+        self.assertEqual((build.ROOT / "marl.bib").read_text(encoding="utf-8"), "\n\n".join(expected) + "\n")
+
     def test_complete_catalogue_and_citation_ranges(self):
         with (build.ROOT / "papers.csv").open(encoding="utf-8", newline="") as source:
             rows = build.read_catalogue(source)
